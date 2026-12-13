@@ -2,7 +2,7 @@
 
 Bilingual (EN / FR) personal site for Emmanuel "Manny" McGrail.
 
-**Stack:** Next.js 15 (App Router) · React 19 · TypeScript · Tailwind CSS v4  
+**Stack:** Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS v4  
 **Live branch:** `develop` → merges into `main` for production  
 **Repo:** [github.com/ghosteau/my-website](https://github.com/ghosteau/my-website)
 
