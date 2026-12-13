@@ -889,3 +889,95 @@ a:focus-visible,button:focus-visible,summary:focus-visible { outline:2px solid #
  .watch-status { grid-template-columns:1fr; gap:8px; }
  .watch-formats { grid-template-columns:1fr; }
 }
+
+/* ── Theme toggle (app/components/theme.tsx) ── the icon follows
+   <html data-theme>, so it is right before React hydrates. */
+:root { color-scheme:light; --chunk-line:#075764; --chunk-label:#154c53; }
+.theme-toggle { display:grid; place-items:center; width:28px; color:var(--ink); cursor:pointer; transition:color .2s; }
+.theme-toggle:hover { color:var(--signal); }
+.theme-toggle svg { width:16px; height:16px; }
+.theme-icon-sun { display:none; }
+[data-theme="dark"] .theme-icon-moon { display:none; }
+[data-theme="dark"] .theme-icon-sun { display:inline; }
+
+/* ── Dark mode ──
+   Set by the theme script in <head>: a stored choice, else the device
+   setting. Tokens flip first; the rest re-colors rules above that use fixed
+   light-mode values. Same teal accent, lifted so it reads on a dark page.
+   Redefining --color-ink and --color-teal-800 also flips the Tailwind
+   utilities built from them (text-ink/75, text-teal-800, ...). */
+[data-theme="dark"] {
+  color-scheme:dark;
+  --color-ink:#e6eef0;
+  --color-teal-800:#6fd0d8;
+  --ink:#e6eef0;
+  --muted:#a4b3b8;
+  --subtle:#8a9a9f;
+  --canvas:#0c1316;
+  --canvas-raised:#131c20;
+  --panel:#131c20;
+  --line:#243136;
+  --line-strong:#4fb0ba;
+  --signal:#6fd0d8;
+  --frame:#2a383d;
+  --chunk-line:#2e8a94;
+  --chunk-label:#cdeeee;
+}
+[data-theme="dark"] ::selection { color:#fff; background:#1f5a60; }
+[data-theme="dark"] a:focus-visible,
+[data-theme="dark"] button:focus-visible,
+[data-theme="dark"] summary:focus-visible { outline-color:var(--signal); }
+[data-theme="dark"] ::-webkit-scrollbar-thumb { background:#2c3d43; }
+[data-theme="dark"] .skip-link { color:var(--canvas); }
+
+/* Buttons that sit on the ink color invert with it. */
+[data-theme="dark"] .button-primary,
+[data-theme="dark"] .newsletter-form button,
+[data-theme="dark"] .newsletter-button { color:var(--canvas); }
+[data-theme="dark"] .button-primary:hover,
+[data-theme="dark"] .newsletter-form button:hover,
+[data-theme="dark"] .newsletter-button:hover { background:#bfe9ec; border-color:#bfe9ec; }
+[data-theme="dark"] .button-secondary:hover { background:#16232a; }
+
+/* Soft panels. */
+[data-theme="dark"] .writing-section,
+[data-theme="dark"] .newsletter,
+[data-theme="dark"] .surface,
+[data-theme="dark"] .essay-callout { background:var(--panel); }
+[data-theme="dark"] .newsletter-form input[type="email"] { background:var(--canvas); border-color:#33444a; }
+
+/* Underlines and list markers. */
+[data-theme="dark"] .journal-links a,
+[data-theme="dark"] .journal-more,
+[data-theme="dark"] .music-note > a,
+[data-theme="dark"] .newsletter-rss { text-decoration-color:#4a5e64; }
+[data-theme="dark"] .experience-entry li::marker,
+[data-theme="dark"] .essay-prose li::marker { color:#56696f; }
+[data-theme="dark"] .journal-photos a:hover figure > div { border-color:#4a5e64; }
+
+/* Featured STEVE study: the mint card becomes deep teal. */
+[data-theme="dark"] .featured-study { background:#0f2629; color:#e3f4f3; }
+[data-theme="dark"] .featured-study .journal-meta { color:#7fd3d8; }
+[data-theme="dark"] .featured-study .journal-meta > span,
+[data-theme="dark"] .chunk-figure figcaption,
+[data-theme="dark"] .study-spec dt { color:#8fb6b9; }
+[data-theme="dark"] .featured-study .study-body,
+[data-theme="dark"] .featured-study .study-detail p { color:#b6d0d2; }
+[data-theme="dark"] .featured-study .journal-tech { color:#94b9bc; }
+[data-theme="dark"] .featured-study .journal-links a { color:#dff3f3; text-decoration-color:#4f8086; }
+[data-theme="dark"] .featured-study .study-detail .disclosure-inline { color:#9cc6c9; }
+[data-theme="dark"] .featured-study .study-detail .disclosure-inline:hover,
+[data-theme="dark"] .featured-study .study-detail[data-open="true"] .disclosure-inline { color:#e3f4f3; }
+[data-theme="dark"] .study-spec > div { border-top-color:#2c5257; }
+[data-theme="dark"] .study-spec dd { color:#e3f4f3; }
+
+/* Essays. */
+[data-theme="dark"] .essay-prose { color:#cfd9dc; }
+[data-theme="dark"] .essay-prose a { text-decoration-color:#3e6e74; }
+[data-theme="dark"] .essay-prose code { background:#1a262b; }
+[data-theme="dark"] .essay-prose pre { background:#081013; border:1px solid var(--frame); }
+[data-theme="dark"] .essay-table th { border-bottom-color:#3a4c52; }
+[data-theme="dark"] .essay-figure svg { background:#10191c; }
+[data-theme="dark"] .braess-road { stroke:#a9b8bd; }
+[data-theme="dark"] .braess-label { fill:#a9b8bd; }
+[data-theme="dark"] .braess-node { fill:var(--canvas); }
