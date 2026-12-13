@@ -137,7 +137,7 @@ export default function Resume() {
               Hugging Face <Arrow />
             </a>
             <a
-              href="https://fantomee.substack.com"
+              href="https://emmanuelmcgrail.substack.com"
               target="_blank"
               rel="noopener noreferrer"
               className="resume-social"

@@ -15,7 +15,7 @@ function Anchor({ href = "", children, ...props }: ComponentPropsWithoutRef<"a">
   return (
     <a href={href} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})} {...props}>
       {children}
-      {external && <>{" "}<Arrow /></>}
+      {external && <span className="whitespace-nowrap">{" "}<Arrow /></span>}
     </a>
   );
 }

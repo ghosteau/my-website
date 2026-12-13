@@ -23,6 +23,25 @@ export type Post = {
 
 const entries: Omit<Post, "href">[] = [
   {
+    slug: "embouteillages-une-lecture-dinformaticien",
+    published: "2026-12-10",
+    date: { en: "December 10, 2026", fr: "Le 10 décembre 2026" },
+    postLang: "fr",
+    tags: ["essai", "graphes", "théorie des jeux"],
+    en: {
+      title: "Embouteillages : une lecture d’informaticien",
+      sub: "Why adding a road can slow everyone down, and what Quebec City is trying instead",
+      blurb:
+        "My daily drive on Route 65 led me to Braess’s paradox: why a new road can make traffic worse for everyone, a worked example with 4,000 cars, and Google’s Project Green Light in Quebec City.",
+    },
+    fr: {
+      title: "Embouteillages : une lecture d’informaticien",
+      sub: "Pourquoi ajouter une route peut ralentir tout le monde, et ce que Québec essaie à la place",
+      blurb:
+        "Mon trajet quotidien sur la route 65 m’a mené au paradoxe de Braess : pourquoi une nouvelle route peut ralentir tout le monde, un exemple chiffré avec 4 000 voitures et le Project Green Light de Google à Québec.",
+    },
+  },
+  {
     slug: "ia-un-an-plus-tard",
     published: "2026-08-01",
     date: { en: "August 1, 2026", fr: "Le 1er août 2026" },
