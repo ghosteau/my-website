@@ -1,0 +1,109 @@
+import { BraessDiagram } from "../../app/components/braess-diagram";
+
+Cinq jours par semaine, je fais face à un grand défi&nbsp;: emprunter la route 65, une voie aux alentours de Pittsburgh qui se trouve toujours embouteillée. C’est l’histoire dont je suis témoin à chaque fois que je fais mon trajet vers mon université, et par la suite, la même question revient toujours&nbsp;: «&nbsp;Qu’est-ce qui nous a conduits à cette situation&nbsp;?&nbsp;». Dès lors, est-ce qu’il y a une vraie solution pour régler un tel problème dont souffrent presque tous les citadins&nbsp;? Après tout, je suis informaticien&nbsp;: je maîtrise bien les graphes, les algorithmes et les mathématiques, qui sont tous des domaines à la croisée de cette interpellation… pourtant, ce défi fait sans cesse surface dans ma propre ville. Donc, je ne voulais plus me boucher les oreilles, mais plutôt me tenir au courant de ce qui se passe actuellement dans le secteur des transports.
+
+Comme pour énormément de sujets sur lesquels j’écris, cette idée était restée dans ma tête depuis longtemps jusqu’à ce qu’une vidéo me pousse à finalement faire des recherches. Au premier abord, il est facile, en tant que Pittsbourgeois, de dire que ceci n’est qu’un problème chez nous, et que l’on est tout simplement mauvais dans la gestion de nos réseaux par rapport aux autres villes. Mais cette pensée m’a trotté dans la tête&nbsp;: est-ce que l’on n’a jamais vu les autoroutes autour de Québec&nbsp;? Toujours est-il que je suis tombé par hasard sur une vidéo de *Radio-Canada* décrivant une situation semblable à Trois-Rivières, et c’est à ce moment-là que, enfin, je me suis mis au travail&nbsp;; j’ai remarqué d’un coup que c’est vraiment un problème qui dépasse les frontières.
+
+Avant de vraiment aborder ce problème de plus près, il convient de mettre au clair exactement ce qui est notre question.
+
+**Alors, on se posera ces questions fondamentales&nbsp;:**
+
+- Pourquoi est-ce que les embouteillages existent à la base&nbsp;?
+- Est-ce qu’il y a des lois ou des systèmes qui décrivent ce phénomène&nbsp;?
+- Existe-t-il des solutions que nous connaissons déjà&nbsp;?
+
+## Pourquoi les embouteillages existent
+
+Au fond, les embouteillages ne sont rien de plus que le résultat d’un fait simple&nbsp;: une route ne peut accueillir qu’un nombre limité de véhicules à la fois. À mesure que le nombre de véhicules approche de ce plafond, il s’ensuit naturellement que les embouteillages deviennent plus susceptibles de se produire. Il y a également plusieurs autres éléments qui entrent en jeu&nbsp;: la vitesse, le débit, le nombre de carrefours, l’heure et même les distances entre les véhicules, qui jouent tous un rôle déterminant dans l’efficacité de notre réseau routier.
+
+Cependant, la congestion ne dépend pas uniquement de la capacité des routes. La structure du réseau et les décisions individuelles des automobilistes peuvent également produire des résultats contre-intuitifs.
+
+Cela nous amène à une découverte aussi intéressante que pertinente&nbsp;: le paradoxe de Braess, défini ci-dessous par *Wikipédia*&nbsp;:
+
+<blockquote lang="en">
+
+Braess’s paradox is the observation that adding one or more roads to a road network can slow down overall traffic flow through it. The paradox was first discovered by, and later named after, the German mathematician Dietrich Braess in 1968.
+
+</blockquote>
+
+<aside className="essay-callout">
+
+*Le paradoxe de Braess est l’observation selon laquelle l’ajout d’une ou de plusieurs routes à un réseau routier peut ralentir la circulation dans l’ensemble du réseau. Le paradoxe a été découvert en 1968 par le mathématicien allemand Dietrich Braess, dont il porte aujourd’hui le nom.*
+
+</aside>
+
+Cette découverte nous pose clairement un petit problème&nbsp;: même si l’on décidait d’ajouter plus de routes pour atténuer la pression sur nos routes, il existe des cas où la situation empire malgré nos efforts de faire l’opposé. Un exemple chiffré, [en annexe](#annexe), le montre&nbsp;: avec 4&nbsp;000 voitures et un raccourci gratuit, le trajet passe de 65 à 80 minutes, et personne n’a pourtant intérêt à changer de route seul.
+
+Mais pourquoi&nbsp;? En substance, chacun prend la meilleure décision pour soi-même et non la meilleure décision pour tout le réseau. Il ne s’agit pas d’une incompétence chez les conducteurs, mais plutôt d’un manque de coordination&nbsp;: chaque conducteur essaie de faire le meilleur choix, compte tenu de tout ce que font les autres, sans tenir compte de l’effet de son choix sur l’ensemble. En utilisant des applications comme Google Maps, Waze ou Apple Maps, on est constamment au courant de ce qui se passe sur les routes, avec des signalements d’accidents, d’embouteillages et d’autres événements qui peuvent nous ralentir. Ces applications proposent à chacun le trajet le plus rapide pour lui-même, ce qui pourrait renforcer ce mécanisme, même si cela reste à démontrer dans le cas général.
+
+## Les solutions actuelles
+
+Quelles solutions existent-elles&nbsp;? Tout d’abord, j’avais envie de regarder la situation actuelle à Québec, et je suis tombé sur quelque chose d’intéressant dont je n’avais pas été au courant&nbsp;: Google a lancé en 2023 un programme qui s’appelle Project Green Light, et Québec est la première ville au Canada dotée de ce projet, visant à mieux régler les problèmes de trafic chez elle. Mais la chose la plus importante est que cela ne vise ni à rajouter des routes ni à renouveler tout le réseau, mais plutôt à s’attaquer au défi d’organisation, et après avoir appris sur le paradoxe de Braess, cela a du sens.
+
+Le système marche ainsi&nbsp;: Google analyse les données de conduite (de Google Maps) et les combine avec des informations sur les feux de circulation pour mieux détecter d’éventuelles congestions&nbsp;; il s’agit d’un algorithme qui peut donner des conseils aux ingénieurs de la ville, qui peuvent à la suite réagir en quelques minutes. En effet, c’est un équilibre entre le pouvoir algorithmique et le jugement humain.
+
+Comme je l’ai dit plus haut, le paradoxe de Braess démontre qu’introduire plus de routes peut en réalité empirer la situation. Alors, si on accepte qu’une partie de la bataille est le fait que chacun prend la meilleure décision pour soi, ne serait-ce pas une bonne idée d’aborder la situation par un autre moyen&nbsp;? Les feux de circulation sont l’un des rares leviers qui peuvent être coordonnés pour l’ensemble du réseau, alors que le choix du trajet reste individuel. Au premier abord, l’approche de Google n’est pas du tout naïve, mais en même temps, il convient de reconnaître qu’il faudra voir plus de données indépendantes sur la réussite du projet&nbsp;; d’après mes recherches fin 2026, elles ne sont toujours pas disponibles. Pour l’instant, les seuls chiffres que j’ai trouvés sont ceux annoncés par la Ville et Google&nbsp;: jusqu’à 30&nbsp;% moins d’arrêts-départs et environ 10&nbsp;% moins d’émissions de CO<sub>2</sub> aux intersections, sur 11 intersections (selon la Ville, en août 2025).
+
+## Et pour l’avenir&nbsp;?
+
+Cette sorte de développement me rend très enthousiaste, même s’il est clairement loin d’être la solution miracle dont je rêvais avant d’écrire ceci. Mais je me demande également, avec l’intelligence artificielle et des laboratoires comme OpenAI et Anthropic qui s’attaquent à des problèmes mathématiques difficiles, dont certains relèvent de la théorie des graphes (c’est-à-dire le domaine des mathématiques qui étudie les réseaux&nbsp;: des points reliés entre eux par des liens, comme les intersections et les routes d’une ville), est-ce que nous verrons plus d’innovations sur ce plan&nbsp;? OpenAI a d’ailleurs annoncé en juillet 2026 une preuve d’une conjecture de théorie des graphes ouverte depuis plusieurs décennies&nbsp;; des spécialistes l’ont depuis examinée en détail, et à ma connaissance aucune erreur n’a été signalée. Je ne peux pas apporter de réponse en ce moment, mais vu que des modèles comme Claude et ChatGPT commencent à démontrer la capacité de nous aider à démêler des problèmes complexes, cela ne me prendrait pas de court si on voyait de grands avancements à venir.
+
+En somme&nbsp;: un problème qui semble relever uniquement de l’ingénierie routière est aussi un problème de comportement humain, de mathématiques et d’informatique.
+
+---
+
+<h2 id="annexe">Annexe&nbsp;: pour aller plus loin, un exemple chiffré</h2>
+
+Imaginons 4&nbsp;000 voitures qui doivent aller de A à B chaque matin, avec deux chemins possibles. Le chemin A&nbsp;→&nbsp;C&nbsp;→&nbsp;B passe par un tronçon congestionné (A&nbsp;→&nbsp;C), qui prend N/100 minutes où N est le nombre de voitures qui l’empruntent, puis par un tronçon fixe de 45 minutes (C&nbsp;→&nbsp;B). Le chemin A&nbsp;→&nbsp;D&nbsp;→&nbsp;B est symétrique&nbsp;: A&nbsp;→&nbsp;D prend 45 minutes, et D&nbsp;→&nbsp;B prend N/100 minutes.
+
+<BraessDiagram caption="Trait épais : tronçon congestionné (N/100 min) ; trait fin : tronçon fixe (45 min). Le raccourci gratuit C → D est en pointillé." />
+
+Sans raccourci, les voitures se répartissent 2&nbsp;000 par chemin, et chacune met 20&nbsp;+&nbsp;45&nbsp;=&nbsp;65 minutes. Personne n’a évidemment intérêt à changer de trajet&nbsp;: si une seule voiture passait sur l’autre route, elle mettrait environ 65,01 minutes. C’est un équilibre de Nash, un concept dans le domaine de la théorie des jeux.
+
+Ajoutons maintenant une nouvelle arête (ce qui est un raccourci gratuit) C&nbsp;→&nbsp;D. Un nouveau chemin en apparaît&nbsp;: A&nbsp;→&nbsp;C&nbsp;→&nbsp;D&nbsp;→&nbsp;B. Pour un conducteur, il vaut mieux que les deux autres&nbsp;:
+
+<div className="essay-table">
+  <table>
+    <thead>
+      <tr><th scope="col">Chemin</th><th scope="col">Temps si tout le monde suit le raccourci</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>A → C → B</td><td>40 + 45 = 85 min</td></tr>
+      <tr><td>A → D → B</td><td>45 + 40 = 85 min</td></tr>
+      <tr><td>A → C → D → B</td><td><strong>40 + 0 + 40 = 80 min</strong></td></tr>
+    </tbody>
+  </table>
+</div>
+
+Quand toutes les voitures prennent le raccourci, chacune met alors 80 minutes au lieu de 65. Le nouvel équilibre est stable, cependant il est pire pour tout le monde.
+
+### Pour les curieux&nbsp;: les maths derrière l’exemple
+
+Chaque tronçon comporte une fonction de latence&nbsp;: son temps de parcours dépend du nombre de voitures (x/100 pour les tronçons congestionnés, 45 pour les tronçons fixes). L’équilibre atteint est ce que l’on appelle un équilibre de Wardrop, l’équivalent de l’équilibre de Nash pour un très grand nombre de conducteurs&nbsp;: personne ne gagne à changer de chemin seul.
+
+Mais cet équilibre n’est pas le meilleur possible&nbsp;: si seulement 500 voitures prenaient le raccourci, le trajet moyen serait d’environ 64,7 minutes (il existe des algorithmes permettant de résoudre ce type de problème, comme celui de Frank-Wolfe, ou, dans les cas les plus simples, des méthodes analytiques utilisant le calcul différentiel) contre 80 à l’équilibre. Le rapport entre les deux s’appelle le prix de l’anarchie&nbsp;:
+
+<div className="essay-formula" role="math" aria-label="Prix de l’anarchie égale coût social à l’équilibre divisé par coût social optimal">
+  <span>Prix de l’anarchie</span>
+  <span aria-hidden="true">=</span>
+  <span className="essay-frac"><span>coût social à l’équilibre</span><span>coût social optimal</span></span>
+</div>
+
+Dans ce cas, 80&nbsp;/&nbsp;64,7&nbsp;≈&nbsp;1,24 (on compare au meilleur résultat possible du même réseau). Pour des latences linéaires comme les nôtres (c’est-à-dire que chaque voiture supplémentaire ajoute toujours le même retard, ici 1/100 de minute), Roughgarden et Tardos (2002) ont montré que ce rapport ne peut jamais dépasser 4/3.
+
+---
+
+## Mes sources et des lectures supplémentaires
+
+- [Project Green Light&nbsp;: comment Québec ouvre la voie à une mobilité urbaine plus intelligente (Google)](https://blog.google/intl/en-ca/company-news/outreach-initiatives/project-green-light-how-quebec-city-is-paving-the-way-for-smarter-urban-mobility/)
+- [Résultats annoncés par la Ville de Québec, août 2025 (QCNA)](https://qcna.qc.ca/?p=30645)
+- [Paradoxe de Braess (Wikipédia, en anglais)](https://en.wikipedia.org/wiki/Braess%27s_paradox)
+- [Équilibre de Nash (Wikipédia, en anglais)](https://en.wikipedia.org/wiki/Nash_equilibrium)
+- [A proof of the cycle double cover conjecture (OpenAI)](https://cdn.openai.com/pdf/04d1d1e4-bc75-476a-97cf-49055cd98d31/cdc_proof.pdf)
+- [A proof of the cycle double cover conjecture by OpenAI: an exposition (Sang-il Oum)](https://arxiv.org/pdf/2607.16356)
+- [The cycle double cover theorem (Matroid Union)](https://matroidunion.org/?p=6255)
+- [Roughgarden, T. et Tardos, É. (2002). How bad is selfish routing? *Journal of the ACM*, 49(2), 236-259.](https://dl.acm.org/doi/10.1145/506147.506153)
+
+Merci d’avoir lu mon article.
+
+<EssayNote>Publié aussi sur [Substack](https://emmanuelmcgrail.substack.com/p/embouteillages-une-lecture-dinformaticien).</EssayNote>

@@ -119,7 +119,7 @@ export default function Home() {
           <Disclosure className="connections-note" triggerClassName="disclosure-inline" summary={c.connections} lazy><p>{ui[lang].connectionsBlurb}</p><ConnectionsGraph lang={lang}/><p className="journal-meta">{c.coursework}</p><ul className="course-list">{courses.map(course => <li key={course.en}>{course[lang]}</li>)}</ul></Disclosure>
         </section>
         <section className="journal-contact"><h2>{c.contact}</h2><div><p>{c.contactBody}</p><a href="mailto:mcgrailmanny@gmail.com">mcgrailmanny@gmail.com <span aria-hidden><Arrow /></span></a></div></section>
-        <footer className="journal-footer"><p>{c.footer}</p><div><a href="https://github.com/ghosteau">GitHub</a><a href="https://www.linkedin.com/in/manny-mcgrail/">LinkedIn</a><a href="https://huggingface.co/ghosteau">Hugging Face</a><a href="https://fantomee.substack.com">Substack</a><a href="/feed.xml">RSS</a><a href="#top">{c.back} <Arrow dir="up" /></a></div></footer>
+        <footer className="journal-footer"><p>{c.footer}</p><div><a href="https://github.com/ghosteau">GitHub</a><a href="https://www.linkedin.com/in/manny-mcgrail/">LinkedIn</a><a href="https://huggingface.co/ghosteau">Hugging Face</a><a href="https://emmanuelmcgrail.substack.com">Substack</a><a href="/feed.xml">RSS</a><a href="#top">{c.back} <Arrow dir="up" /></a></div></footer>
       </div>
     </main>
   );
