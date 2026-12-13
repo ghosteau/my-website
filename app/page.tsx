@@ -6,7 +6,7 @@ import { useLang, type Lang } from "./components/lang";
 import { SiteNav } from "./components/nav";
 import { ConnectionsGraph } from "./components/graph";
 import { courses, experience, projects, research, SPOTIFY_ALBUM_ID, ui } from "./content";
-import { posts } from "./blog/posts";
+import { posts, titleTransition } from "./blog/posts";
 import { ChunkDiagram } from "./components/chunk-diagram";
 import { Disclosure } from "./components/disclosure";
 import { Arrow } from "./components/arrow";
@@ -14,7 +14,7 @@ import { Arrow } from "./components/arrow";
 const copy = {
   en: {
     intro: "I study computer science and data science at the University of Pittsburgh. I build machine-learning tools, work on data systems, and study what models actually understand.",
-    personal: "Also a drummer, a French speaker, and an incurable reader of history. This is where I keep my work and a few things from the rest of my life.",
+    personal: "Also a drummer, an Anglophone and Francophone writer and speaker, and an incurable reader of history. This is where I keep my work and a few things from the rest of my life.",
     work: "Selected work", workNote: "Models, tools, and the systems behind them.",
     featured: "Generative modeling", steveTitle: "Teaching a model to build terrain.",
     steve: "STEVE learns the structure of Minecraft worlds and generates a full chunk in a single forward pass. I built the pipeline from voxel data to an ONNX model, with lightweight fine-tuning for new terrain styles. The trained model and the chunk dataset are both open on Hugging Face.",
@@ -32,7 +32,7 @@ const copy = {
   },
   fr: {
     intro: "J’étudie l’informatique et la science des données à l’Université de Pittsburgh. Je conçois des outils d’apprentissage automatique, développe des systèmes de données et étudie ce que les modèles comprennent réellement.",
-    personal: "Également batteur, francophone et lecteur passionné d’histoire. Je rassemble ici mes projets et quelques morceaux de ma vie en dehors du travail.",
+    personal: "Également batteur, anglophone et francophone à l’écrit comme à l’oral, et lecteur passionné d’histoire. Je rassemble ici mes projets et quelques morceaux de ma vie en dehors du travail.",
     work: "Projets choisis", workNote: "Des modèles, des outils et les systèmes qui les font fonctionner.",
     featured: "Modélisation générative", steveTitle: "Apprendre à un modèle à créer du terrain.",
     steve: "STEVE apprend la structure des mondes Minecraft et génère un chunk complet en un seul passage. J’ai construit le pipeline, des données voxel au modèle ONNX, avec un ajustement léger pour de nouveaux styles de terrain. Le modèle entraîné et le jeu de chunks sont tous deux en libre accès sur Hugging Face.",
@@ -102,7 +102,7 @@ export default function Home() {
 
         <section className="journal-section writing-section" aria-labelledby="writing-title">
           <SectionTitle id="writing-title" title={c.writing} note={c.writingNote} />
-          <div className="writing-index">{posts.map(post => <Link key={post.href} href={post.href} className="writing-entry"><span className="journal-meta">{post.date[lang]}<span>{post.postLang.toUpperCase()}</span></span><div><h3>{post[lang].title}</h3><p>{post[lang].sub}</p></div><span aria-hidden><Arrow /></span></Link>)}</div>
+          <div className="writing-index">{posts.map(post => <Link key={post.href} href={post.href} className="writing-entry"><span className="journal-meta">{post.date[lang]}<span>{post.postLang.toUpperCase()}</span></span><div><h3 {...titleTransition(post.slug)}>{post[lang].title}</h3><p>{post[lang].sub}</p></div><span aria-hidden><Arrow /></span></Link>)}</div>
           <Link className="journal-more" href="/blog">{c.allWriting} <span aria-hidden><Arrow dir="right" /></span></Link>
         </section>
 

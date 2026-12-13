@@ -86,3 +86,13 @@ export const posts: Post[] = entries.map((entry) => ({ ...entry, href: `/blog/${
 export function getPost(slug: string): Post | undefined {
   return posts.find((post) => post.slug === slug);
 }
+
+/** Marks an essay title for the list → essay title glide. The list items
+ *  only carry the slug; app/components/page-transitions.tsx names the one
+ *  inside the clicked link, so titles elsewhere never fly across the page.
+ *  The essay heading is named up front, since it's always the destination. */
+export function titleTransition(slug: string, destination = false) {
+  return destination
+    ? { "data-post-title": slug, style: { viewTransitionName: `post-${slug}` } }
+    : { "data-post-title": slug };
+}

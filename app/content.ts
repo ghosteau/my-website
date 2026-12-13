@@ -66,7 +66,7 @@ export const experience: {
     },
   },
   {
-    period: "Sept 2024 – Dec 2026",
+    period: "Sept 2024 – Dec 2025",
     org: "University of Pittsburgh Athletics",
     accent: "emerald",
     en: {
