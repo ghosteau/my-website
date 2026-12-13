@@ -367,7 +367,7 @@ export const SPOTIFY_ALBUM_ID = "05v0il6BwD1Pge2k69NQVa";
      { provider: "buttondown", handle: "yourname" }  → buttondown.com/yourname */
 export const newsletter: { provider: "substack" | "buttondown" | null; handle: string } = {
   provider: "substack",
-  handle: "fantomee",
+  handle: "emmanuelmcgrail",
 };
 
 /* ── video ──

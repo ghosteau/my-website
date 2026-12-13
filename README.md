@@ -324,7 +324,7 @@ Open a PR from `develop → main` on GitHub when a batch of changes is ready.
 
 - [ ] Add an OG image (`public/og.png`) for richer social previews — currently only text metadata is set
 - [ ] Add photo of myself so people can see what I look like without going to LinkedIn
-- [x] Newsletter: Substack at [fantomee.substack.com](https://fantomee.substack.com), wired up via `newsletter` in `app/content.ts`
+- [x] Newsletter: Substack at [emmanuelmcgrail.substack.com](https://emmanuelmcgrail.substack.com), wired up via `newsletter` in `app/content.ts`
 - [ ] In Substack settings, import `https://mannymcgrail.com/feed.xml` (or cross-post new essays) once the site is deployed
 - [ ] Launch the YouTube channel and set `youtubeChannel` in `app/content.ts`
 
