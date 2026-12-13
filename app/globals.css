@@ -981,3 +981,25 @@ a:focus-visible,button:focus-visible,summary:focus-visible { outline:2px solid #
 [data-theme="dark"] .braess-road { stroke:#a9b8bd; }
 [data-theme="dark"] .braess-label { fill:#a9b8bd; }
 [data-theme="dark"] .braess-node { fill:var(--canvas); }
+
+/* ── Page transitions (app/components/page-transitions.tsx) ──
+   The outgoing page lifts away and softens; the incoming one rises into
+   place. The header has its own transition name and simply stays put, and
+   an essay's title travels from the list into the essay heading. Browsers
+   without the API, and reduced-motion users, get the plain .page-enter fade. */
+.site-header { view-transition-name:site-header; }
+::view-transition-group(site-header),
+::view-transition-old(site-header),
+::view-transition-new(site-header) { animation:none; }
+::view-transition-old(site-header) { display:none; }
+/* Transform and opacity only: both stay on the compositor, so the motion
+   holds its frame rate even on long pages (a blur filter did not). */
+::view-transition-old(root) { animation:vt-leave 200ms cubic-bezier(0.4, 0, 1, 1) both; }
+::view-transition-new(root) { animation:vt-enter 480ms var(--ease-out-soft) 60ms both; }
+/* Any other named element (an essay title gliding into place). */
+::view-transition-group(*) { animation-duration:520ms; animation-timing-function:var(--ease-out-soft); }
+::view-transition-old(*),
+::view-transition-new(*) { animation-duration:520ms; }
+.vt-active .page-enter { animation:none; }
+@keyframes vt-leave { to { opacity:0; transform:translateY(-10px); } }
+@keyframes vt-enter { from { opacity:0; transform:translateY(16px); } }
