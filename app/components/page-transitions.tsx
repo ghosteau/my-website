@@ -77,7 +77,13 @@ export function PageTransitions() {
         .catch(() => {})
         .finally(() => {
           running -= 1;
-          if (running === 0) root.classList.remove("vt-active");
+          if (running > 0) return;
+          // The new page arrived through the transition, so its own
+          // .page-enter fade must not play now. Mark it as entered first:
+          // dropping .vt-active alone would restart that fade and make
+          // the page flicker and shift once the transition is over.
+          document.querySelectorAll(".page-enter").forEach((el) => el.classList.add("page-entered"));
+          root.classList.remove("vt-active");
         });
     };
 
