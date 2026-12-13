@@ -79,9 +79,9 @@ export function ChunkDiagram({ lang }: { lang: Lang }) {
         <desc id="chunk-desc">{lang === "en" ? "An isometric schematic of a 16 by 384 by 16 voxel chunk. Not to scale." : "Un schéma isométrique d’un chunk de 16 par 384 par 16 voxels. Non à l’échelle."}</desc>
 
         {/* footprint — visible before the build starts, hidden behind the faces after */}
-        <path d="M118 289 210 336 303 289 210 242Z" fill="none" stroke="#075764" strokeWidth="1" strokeDasharray="3 4" opacity=".45" />
+        <path d="M118 289 210 336 303 289 210 242Z" fill="none" stroke="var(--chunk-line)" strokeWidth="1" strokeDasharray="3 4" opacity=".45" />
 
-        <g stroke="#075764" strokeWidth="1.2" strokeLinejoin="round">
+        <g stroke="var(--chunk-line)" strokeWidth="1.2" strokeLinejoin="round">
           <path d={`M118 ${289 - h} 210 ${336 - h} 210 336 118 289Z`} fill="#8ed9d6" />
           <path d={`M210 ${336 - h} 303 ${289 - h} 303 289 210 336Z`} fill="#b4eae7" />
           <path d={`M118 ${289 - h} 210 ${242 - h} 303 ${289 - h} 210 ${336 - h}Z`} fill="#d2f6f4" />
@@ -106,7 +106,7 @@ export function ChunkDiagram({ lang }: { lang: Lang }) {
           {h > 1 && <path fill="none" d={`M335 ${289 - h}V289 M330 ${289 - h}h10 M330 289h10`} />}
         </g>
 
-        <g fill="#154c53" fontSize="12" fontFamily="monospace">
+        <g fill="var(--chunk-label)" fontSize="12" fontFamily="monospace">
           {h > 1 && <text x="347" y={289 - h / 2 + 4} style={{ fontVariantNumeric: "tabular-nums" }}>{height}</text>}
           <text x="144" y="348">16</text>
           <text x="272" y="348">16</text>

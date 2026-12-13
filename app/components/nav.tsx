@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useLang, LangToggle } from "./lang";
+import { ThemeToggle } from "./theme";
 
 export function SiteNav() {
   const [lang, , toggle] = useLang();
@@ -31,7 +32,7 @@ export function SiteNav() {
     <a className="skip-link" href="#main-content">{lang === "en" ? "Skip to content" : "Aller au contenu"}</a>
     <div className="nav-inner"><Link href="/" className="site-wordmark" onClick={() => setOpen(false)}>Emmanuel McGrail<span> / {lang === "en" ? "Personal site" : "Site personnel"}</span></Link>
     <nav className="desktop-nav" aria-label={lang === "en" ? "Main navigation" : "Navigation principale"}>{navLinks}</nav>
-    <div className="nav-controls"><LangToggle lang={lang} toggle={toggle} /><button ref={menuButton} className="menu-toggle" aria-expanded={open} aria-controls="mobile-navigation" onClick={() => setOpen(!open)}>{open ? (lang === "en" ? "Close" : "Fermer") : "Menu"}</button></div></div>
+    <div className="nav-controls"><ThemeToggle lang={lang} /><LangToggle lang={lang} toggle={toggle} /><button ref={menuButton} className="menu-toggle" aria-expanded={open} aria-controls="mobile-navigation" onClick={() => setOpen(!open)}>{open ? (lang === "en" ? "Close" : "Fermer") : "Menu"}</button></div></div>
     {open && <nav id="mobile-navigation" className="mobile-nav-enter" aria-label={lang === "en" ? "Mobile navigation" : "Navigation mobile"}>{navLinks}</nav>}
   </header><div id="main-content" tabIndex={-1} /></>;
 }

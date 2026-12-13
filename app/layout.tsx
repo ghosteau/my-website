@@ -1,5 +1,6 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Space_Grotesk, JetBrains_Mono } from "next/font/google";
+import { themeScript } from "./components/theme-script";
 import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
@@ -52,11 +53,24 @@ export const metadata: Metadata = {
   },
 };
 
+// Browser UI (mobile address bar) follows the device setting.
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#0c1316" },
+  ],
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" data-scroll-behavior="smooth">
+    // suppressHydrationWarning: the theme script sets data-theme on <html>
+    // before React hydrates, so that one attribute differs from the server.
+    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className={`${spaceGrotesk.variable} ${jetbrainsMono.variable}`}>
         {children}
       </body>
