@@ -6,7 +6,7 @@ import { Arrow } from "../components/arrow";
 import { useLang } from "../components/lang";
 import { SiteNav } from "../components/nav";
 import { Newsletter } from "../components/newsletter";
-import type { Post } from "./posts";
+import { titleTransition, type Post } from "./posts";
 
 const chrome = {
   en: { back: "Notebook", kicker: "Essay", writtenIn: { en: "Written in English", fr: "Written in French" } },
@@ -32,7 +32,7 @@ export function EssayLayout({ post, children }: { post: Post; children: ReactNod
             <span>{post.date[lang]}</span>
             <span>{c.writtenIn[post.postLang]}</span>
           </p>
-          <h1>{own.title}</h1>
+          <h1 {...titleTransition(post.slug, true)}>{own.title}</h1>
           <p className="essay-sub">{own.sub}</p>
           <ul className="essay-tags" aria-label={lang === "en" ? "Tags" : "Mots-clés"}>
             {post.tags.map((tag) => <li key={tag}>{tag}</li>)}

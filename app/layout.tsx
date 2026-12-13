@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Space_Grotesk, JetBrains_Mono } from "next/font/google";
+import { PageTransitions } from "./components/page-transitions";
 import { themeScript } from "./components/theme-script";
 import "./globals.css";
 
@@ -72,6 +73,7 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className={`${spaceGrotesk.variable} ${jetbrainsMono.variable}`}>
+        <PageTransitions />
         {children}
       </body>
     </html>

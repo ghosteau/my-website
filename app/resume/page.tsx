@@ -24,7 +24,7 @@ const copy = {
         name: "University of Pittsburgh",
         degree: "B.S. Data Science · B.S. Computer Science · Minor in French",
         meta: "Pittsburgh, PA · GPA 3.76 · Spring 2027",
-        note: "Planning an M.S. in Computer Science or Data Science, starting Fall 2027.",
+        note: "Planning an M.S. in Computer Science or a related field.",
       },
       {
         name: "ENSEA",
@@ -53,7 +53,7 @@ const copy = {
         name: "Université de Pittsburgh",
         degree: "Licence en science des données · Licence en informatique · Mineure en français",
         meta: "Pittsburgh, PA · Moyenne 3,76 · Printemps 2027",
-        note: "Master envisagé en informatique ou en science des données, à partir de l’automne 2027.",
+        note: "Master envisagé en informatique ou dans un domaine connexe.",
       },
       {
         name: "ENSEA",
