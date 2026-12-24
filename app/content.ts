@@ -1,351 +1,327 @@
+import type { CourseId } from "./components/course-drawings";
 import type { Lang } from "./components/lang";
-
-export type Accent = "teal" | "cyan" | "emerald";
-
-export const accentText: Record<Accent, string> = {
-  teal: "text-turq-300/70",
-  cyan: "text-cyan-300/70",
-  emerald: "text-emerald-300/70",
-};
-export const accentDot: Record<Accent, string> = {
-  teal: "bg-turq-400/60",
-  cyan: "bg-cyan-400/60",
-  emerald: "bg-emerald-400/60",
-};
 
 /* ── experience ── */
 export const experience: {
   period: string;
   org: string;
-  accent: Accent;
-  en: { role: string; bullets: string[] };
-  fr: { role: string; bullets: string[] };
+  /** Where the organization lives online, if it is worth a link. */
+  href?: string;
+  /** `highlight` is the one line shown before the entry is opened. */
+  en: { role: string; highlight: string; bullets: string[] };
+  fr: { role: string; highlight: string; bullets: string[] };
 }[] = [
   {
-    period: "Aug 2026 – Present",
-    org: "Pitt School of Computing",
-    accent: "teal",
+    period: "Nov 2026 – Present",
+    org: "OpenForge Foundation",
+    href: "https://github.com/OpenForge-Foundation",
     en: {
-      role: "Undergraduate Researcher — Computer Vision",
+      role: "Co-founder",
+      highlight: "An open-source organization I started with a friend. Our first two projects are probforge and physicsforge.",
       bullets: [
-        "Investigating whether vision-language models such as OpenAI’s CLIP recognize a record label’s visual identity in its album covers, or are really responding to genre, decade, or one designer the label kept hiring.",
-        "Built the dataset from open sources: 8,783 albums across 24 labels from MusicBrainz, with covers from the Cover Art Archive and album descriptions from Wikipedia.",
-        "Comparing CLIP with generative models like Qwen2.5-VL against shuffled-label baselines, with label names masked from all text so a model can’t simply read the answer.",
+        "Started it to give the open-source tools we build a home of their own.",
+        "Moved in probforge, our GPU probability library, which used to be called fastdist.",
+        "Building physicsforge next: the laws of physics in C++, callable from Python.",
       ],
     },
     fr: {
-      role: "Chercheur de premier cycle — vision par ordinateur",
+      role: "Cofondateur",
+      highlight: "Une organisation open source, lancée à deux. Nos premiers projets : probforge et physicsforge.",
       bullets: [
-        "Étude visant à déterminer si des modèles vision-langage comme CLIP d’OpenAI reconnaissent l’identité visuelle d’un label à travers ses pochettes d’album, ou s’ils réagissent plutôt au genre, à la décennie ou à un graphiste que le label engageait régulièrement.",
-        "Constitution du jeu de données à partir de sources ouvertes : 8 783 albums de 24 labels issus de MusicBrainz, avec les pochettes du Cover Art Archive et des descriptions d’albums tirées de Wikipédia.",
-        "Comparaison de CLIP et de modèles génératifs comme Qwen2.5-VL à des références où les labels sont attribués au hasard, les noms de labels étant masqués dans tous les textes pour qu’un modèle ne puisse pas simplement lire la réponse.",
+        "Nous l’avons lancée pour que nos outils open source aient un toit bien à eux.",
+        "Premier arrivé : probforge, notre bibliothèque de probabilités sur GPU, anciennement fastdist.",
+        "Prochain chantier : physicsforge, les lois de la physique en C++, accessibles depuis Python.",
+      ],
+    },
+  },
+  {
+    period: "Aug 2026 – Present",
+    org: "Pitt School of Computing",
+    en: {
+      role: "Undergraduate Researcher, Computer Vision",
+      highlight: "Can a model like CLIP recognize a record label from its album covers? I’m finding out, with 8,783 albums from 24 labels.",
+      bullets: [
+        "Asking whether vision-language models such as OpenAI’s CLIP really pick up on a label’s visual identity, or just on the genre, the decade, or the one designer a label kept hiring.",
+        "Built the dataset from open sources: 8,783 albums from 24 labels on MusicBrainz, with covers from the Cover Art Archive and descriptions from Wikipedia.",
+        "Comparing CLIP and generative models like Qwen2.5-VL against shuffled-label baselines, with label names masked in every text so a model can’t just read the answer.",
+      ],
+    },
+    fr: {
+      role: "Étudiant-chercheur, vision par ordinateur",
+      highlight: "Un modèle comme CLIP peut-il reconnaître un label à ses pochettes d’album ? Je le teste sur 8 783 albums de 24 labels.",
+      bullets: [
+        "Des modèles vision-langage comme CLIP, d’OpenAI, saisissent-ils vraiment l’identité visuelle d’un label, ou seulement le genre, la décennie ou le graphiste attitré de la maison ?",
+        "J’ai monté le jeu de données à partir de sources ouvertes : 8 783 albums de 24 labels répertoriés sur MusicBrainz, avec les pochettes du Cover Art Archive et des descriptions tirées de Wikipédia.",
+        "Je compare CLIP et des modèles génératifs comme Qwen2.5-VL à des références où les labels sont mélangés au hasard. Les noms de labels sont masqués dans tous les textes, pour qu’un modèle ne puisse pas simplement lire la réponse.",
       ],
     },
   },
   {
     period: "May 2025 – Aug 2025 · May 2026 – Aug 2026",
     org: "Bank of New York (BNY)",
-    accent: "cyan",
     en: {
       role: "Engineering Intern",
+      highlight: "Two summers: $1.7M saved, reconciliation running 8x faster, and a team of interns to lead on an SLA monitoring dashboard.",
       bullets: [
-        "Led a team of interns to design and build an SLA monitoring dashboard covering thousands of daily extract/feed file deliveries, backed by a configurable SLA rules engine and API — chosen to head the effort based on system expertise and team tenure.",
-        "Engineered a data reprocessing algorithm via Spring and Kafka to automatically resolve failed enrichment pipeline messages, increasing system reliability.",
-        "Optimized reconciliation workflows — $1.7M in cost savings and an 8x reduction in processing time.",
-        "Migrated legacy data zones into a strategic architecture, improving cross-functional access for risk analysis teams.",
+        "Led a team of interns who designed and built an SLA monitoring dashboard for thousands of daily file deliveries, with a configurable rules engine and an API behind it. I was picked to lead because I knew the system and had already worked on the team.",
+        "Wrote a reprocessing algorithm with Spring and Kafka that automatically recovers failed messages in the enrichment pipeline, which made the system more reliable.",
+        "Optimized reconciliation workflows, saving $1.7M and making them 8x faster.",
+        "Moved legacy data zones onto a new strategic architecture, so risk analysis teams can get to the data more easily.",
       ],
     },
     fr: {
-      role: "Stagiaire ingénieur",
+      role: "Stagiaire en ingénierie",
+      highlight: "Deux étés : 1,7 M$ d’économies, un rapprochement de données 8 fois plus rapide et une équipe de stagiaires à diriger pour créer un tableau de bord de suivi des SLA.",
       bullets: [
-        "Direction d'une équipe de stagiaires pour concevoir et bâtir un tableau de bord de suivi des SLA couvrant des milliers de livraisons de fichiers quotidiennes, appuyé par un moteur de règles SLA configurable et une API — choisi pour piloter cet effort grâce à mon expertise du système et à mon ancienneté dans l'équipe.",
-        "Développement d'un algorithme de retraitement de données avec Spring et Kafka pour résoudre automatiquement les messages d'enrichissement en échec, augmentant la fiabilité du système.",
-        "Optimisation des flux de réconciliation — 1,7 M$ d'économies et temps de traitement divisé par 8.",
-        "Migration de zones de données héritées vers une architecture stratégique, améliorant l'accès inter-équipes pour l'analyse de risque.",
+        "J’ai dirigé une équipe de stagiaires qui a conçu et créé un tableau de bord de suivi des niveaux de service (SLA) pour des milliers de livraisons de fichiers par jour, avec un moteur de règles configurable et une API derrière. On m’a confié l’équipe parce que je connaissais bien le système et que j’y avais déjà travaillé.",
+        "J’ai écrit, avec Spring et Kafka, un algorithme qui retraite automatiquement les messages en échec du pipeline d’enrichissement. Le système y a gagné en fiabilité.",
+        "J’ai optimisé les processus de rapprochement de données : 1,7 M$ d’économies et un temps de traitement divisé par 8.",
+        "J’ai migré d’anciennes zones de données vers une nouvelle architecture, pour que les équipes d’analyse de risque accèdent plus facilement aux données.",
       ],
     },
   },
   {
     period: "Sept 2024 – Dec 2025",
     org: "University of Pittsburgh Athletics",
-    accent: "emerald",
     en: {
       role: "Data Engineering Intern",
+      highlight: "A pipeline that grades performance data for thousands of divers, and a tool that lets people query a database without writing SQL.",
       bullets: [
-        "Developed a proprietary data pipeline for the diving team using AWS Lambda, processing and grading performance data for thousands of divers to track athletes' improvement over time.",
-        "Enhanced recruitment workflows by integrating position-specific metrics into football pipelines and building PowerBI dashboards for donors alongside business teams.",
-        "Engineered and deployed an LLM-powered TEXT2SQL tool, simplifying SQL query generation and democratizing data access for non-technical team members.",
+        "Built the diving team’s data pipeline on AWS Lambda. It processes and grades performance data for thousands of divers, to track how Pitt’s athletes improve over time.",
+        "Added position-specific metrics to the football recruiting pipelines, and built Power BI dashboards for donors with the business teams.",
+        "Built and deployed an LLM-powered text-to-SQL tool, so people who don’t write SQL can still get to the data.",
       ],
     },
     fr: {
       role: "Stagiaire en ingénierie de données",
+      highlight: "Un pipeline qui note les performances de milliers de plongeurs, et un outil pour interroger une base de données sans écrire de SQL.",
       bullets: [
-        "Conception d'un pipeline de données propriétaire pour l'équipe de plongeon avec AWS Lambda, traitant et notant les données de performance de milliers de plongeurs pour suivre leur progression.",
-        "Amélioration des processus de recrutement en intégrant des métriques par poste aux pipelines de football et en créant des tableaux de bord PowerBI pour les donateurs avec les équipes métier.",
-        "Développement et déploiement d'un outil TEXT2SQL alimenté par un LLM, simplifiant la génération de requêtes SQL et démocratisant l'accès aux données pour le personnel non technique.",
+        "J’ai créé le pipeline de données de l’équipe de plongeon sur AWS Lambda. Il traite et note les performances de milliers de plongeurs, pour suivre la progression des athlètes de Pitt.",
+        "J’ai ajouté des indicateurs par poste aux pipelines de recrutement du football américain et créé, avec les équipes métier, des tableaux de bord Power BI pour les donateurs.",
+        "J’ai développé et déployé un outil texte-vers-SQL propulsé par un LLM : même sans connaître le SQL, on peut accéder aux données.",
       ],
     },
   },
   {
     period: "Sept 2024 – June 2025",
     org: "Pitt School of Computing",
-    accent: "teal",
     en: {
-      role: "Undergraduate Researcher — NLP & AI",
+      role: "Undergraduate Researcher, NLP & AI",
+      highlight: "Conversational AI for smart home devices, built with PhD students and faculty.",
       bullets: [
-        "Collaborated with PhD students and faculty on LLM-enhanced conversational AI for smart home devices.",
-        "Integrated ChatGPT with the Alexa API via Python and NodeJS to expand functionality and usability.",
-        "Studied how diverse communities interact with AI-driven home technology; presented findings to faculty.",
+        "Worked with PhD students and faculty on LLM-powered conversation for smart home devices.",
+        "Connected ChatGPT to the Alexa API with Python and Node.js, so the assistant could do more and was easier to use.",
+        "Studied how different communities use AI in their homes, and presented the findings to faculty.",
       ],
     },
     fr: {
-      role: "Chercheur de premier cycle — TAL & IA",
+      role: "Étudiant-chercheur, TAL et IA",
+      highlight: "Une IA conversationnelle pour la maison connectée, développée avec des doctorants et des professeurs.",
       bullets: [
-        "Collaboration avec des doctorants et des enseignants sur une IA conversationnelle améliorée par LLM pour les objets connectés.",
-        "Intégration de ChatGPT à l'API Alexa via Python et NodeJS pour étendre les fonctionnalités et l'usabilité.",
-        "Étude de la manière dont diverses communautés interagissent avec la domotique pilotée par l'IA ; présentation des résultats au corps enseignant.",
+        "J’ai travaillé avec des doctorants et des professeurs sur une IA conversationnelle à base de LLM pour les appareils de la maison connectée.",
+        "J’ai relié ChatGPT à l’API d’Alexa avec Python et Node.js, pour rendre l’assistant plus complet et plus facile à utiliser.",
+        "J’ai étudié la façon dont différentes communautés utilisent l’IA à la maison, puis présenté les résultats aux professeurs.",
       ],
     },
   },
 ];
 
+const FRENCH: Record<string, string> = {
+  Jan: "janv.", Feb: "févr.", Mar: "mars", Apr: "avr.", May: "mai", June: "juin", July: "juill.",
+  Aug: "août", Sept: "sept.", Oct: "oct.", Nov: "nov.", Dec: "déc.", Present: "aujourd’hui",
+};
+
+/** An entry's date ranges, one per stay, in the reader's language. */
+export function ranges(period: string, lang: Lang): string[] {
+  const text = lang === "fr" ? period.replace(/[A-Z][a-z]+/g, (word) => FRENCH[word] ?? word) : period;
+  return text.split(" · ");
+}
+
 /* ── projects ── */
-export const projects: {
+/** English speakers say Manny, French speakers say Emmanuel. */
+export const NAME: Record<Lang, string> = { en: "Manny McGrail", fr: "Emmanuel McGrail" };
+
+export const OPENFORGE = "https://github.com/OpenForge-Foundation";
+
+type Text = { en: string; fr: string };
+export type Project = {
   name: string;
   tech: string;
   href: string;
-  accent: Accent;
   /** Timeline as stated on the résumé PDF; omitted where the résumé doesn't list one. */
-  dates?: { en: string; fr: string };
+  dates?: Text;
+  /** One line for the homepage index. */
+  summary: Text;
   en: string;
   fr: string;
-  links?: { label: string; href: string }[];
-}[] = [
-  {
-    name: "fastdist",
-    tech: "C++ · CUDA · PyBind11 · Python",
-    href: "https://github.com/ghosteau/fastdist",
-    accent: "teal",
-    dates: { en: "Dec 2025 – Present", fr: "Déc. 2025 – aujourd’hui" },
-    en: "High-performance ABI for probabilistic computation in C++ and Python. ~2.5x GPU speedup over standard libraries via optimized kernel execution.",
-    fr: "ABI haute performance pour le calcul probabiliste en C++ et Python. Accélération GPU d'environ 2,5x par rapport aux bibliothèques standard grâce à des noyaux optimisés.",
-  },
+  links?: { label: Text; href: string }[];
+};
+
+const openforge = { label: { en: "OpenForge", fr: "OpenForge" }, href: OPENFORGE };
+
+export const projects: Project[] = [
   {
     name: "STEVE",
+    summary: {
+      en: "Generates a whole Minecraft chunk in one pass. Its dataset has 6,000+ downloads on Hugging Face.",
+      fr: "Génère un chunk Minecraft entier en un seul passage. Ses données comptent plus de 6 000 téléchargements sur Hugging Face.",
+    },
     tech: "Java · Python · PyTorch · ONNX · SpigotAPI",
     href: "https://github.com/ghosteau/generative-terrain",
-    accent: "cyan",
     dates: { en: "June 2025 – Present", fr: "Juin 2025 – aujourd’hui" },
-    en: "Spatial Terrain Engineering & Voxel Embedding — a conditional VAE that generates complete 16 × 384 × 16 Minecraft chunks in one ONNX forward pass. Its 4.6M-parameter U-Net learns from roughly 200M voxels across 22 biomes, while a lightweight FiLM system lets people fine-tune new terrain styles without retraining the base model.",
-    fr: "Spatial Terrain Engineering & Voxel Embedding — un VAE conditionnel qui génère des chunks Minecraft complets de 16 × 384 × 16 en un seul passage ONNX. Son U-Net de 4,6 millions de paramètres apprend sur environ 200 millions de voxels répartis entre 22 biomes, tandis qu’un système FiLM léger permet d’ajuster de nouveaux styles sans réentraîner le modèle de base.",
+    en: "Short for Spatial Terrain Engineering & Voxel Embedding. It’s a conditional VAE that generates complete 16 × 384 × 16 Minecraft chunks in a single pass, right inside the game as a plugin. Its 4.6M-parameter U-Net learned from roughly 200M voxels across 22 biomes, and a small FiLM layer lets you teach it new terrain styles without retraining the whole model. The dataset is open too: 2,040 chunks, exported block by block.",
+    fr: "Le nom vient de Spatial Terrain Engineering & Voxel Embedding. C’est un VAE conditionnel qui génère des chunks Minecraft complets, de 16 × 384 × 16, en un seul passage, directement dans le jeu sous forme de plugin. Son U-Net de 4,6 millions de paramètres a appris sur environ 200 millions de voxels répartis dans 22 biomes, et une petite couche FiLM permet de lui apprendre de nouveaux styles de terrain sans réentraîner tout le modèle. Les données sont ouvertes, elles aussi : 2 040 chunks, exportés bloc par bloc.",
     links: [
-      { label: "STEVE-1 model", href: "https://huggingface.co/ghosteau/STEVE-1" },
-      { label: "chunk dataset", href: "https://huggingface.co/datasets/ghosteau/minecraft-chunks" },
+      { label: { en: "Model", fr: "Modèle" }, href: "https://huggingface.co/ghosteau/STEVE-1" },
+      { label: { en: "Dataset", fr: "Données" }, href: "https://huggingface.co/datasets/ghosteau/minecraft-chunks" },
     ],
   },
   {
     name: "Embeddings Visualizer",
+    summary: {
+      en: "See how a language model arranges its vocabulary, up to 6,000 tokens at a time in 3D.",
+      fr: "Voir en 3D comment un modèle de langage organise son vocabulaire, jusqu’à 6 000 tokens à la fois.",
+    },
     tech: "Python · FastAPI · React · TypeScript · Three.js · UMAP",
     href: "https://github.com/ghosteau/embeddings-visualizer",
-    accent: "emerald",
-    en: "Full-stack research interface for exploring token embeddings from transformer models as interactive 3D UMAP projections. It supports GPT-2, BERT, RoBERTa, and custom Hugging Face models, with token search, nearest-neighbor analysis, pairwise comparison, and JSON export. A FastAPI backend manages model-keyed LRU and projection caches while React and Three.js render up to 6,000 projected tokens.",
-    fr: "Interface de recherche complète pour explorer les représentations vectorielles de tokens issues de modèles Transformer sous forme de projections UMAP 3D interactives. Elle prend en charge GPT-2, BERT, RoBERTa et des modèles Hugging Face personnalisés, avec recherche de tokens, analyse des plus proches voisins, comparaison par paire et export JSON. Un backend FastAPI gère les caches LRU par modèle et les projections, tandis que React et Three.js affichent jusqu’à 6 000 tokens projetés.",
+    en: "A web app for looking inside transformer models. Pick GPT-2, BERT, RoBERTa, or a Hugging Face model of your own, and it lays out up to 6,000 tokens in 3D with UMAP. You can search for a token, find its nearest neighbors, compare pairs, and export it all as JSON. FastAPI and a cache do the work in back; React and Three.js draw it in front.",
+    fr: "Une application web pour regarder à l’intérieur des Transformers. Choisissez GPT-2, BERT, RoBERTa ou un autre modèle de Hugging Face, et jusqu’à 6 000 tokens se placent en 3D grâce à UMAP. Vous pouvez chercher un token, trouver ses plus proches voisins, comparer des paires et tout exporter en JSON. FastAPI et un cache travaillent côté serveur ; React et Three.js dessinent côté client.",
   },
   {
-    name: "overlord-discord-bot",
-    tech: "Python · ML · Discord API",
-    href: "https://github.com/ghosteau/overlord-discord-bot",
-    accent: "teal",
-    en: "Machine learning-powered moderation and analytics bot for Discord servers.",
-    fr: "Bot de modération et d'analyse pour serveurs Discord, propulsé par l'apprentissage automatique.",
+    name: "probforge",
+    summary: {
+      en: "Probability distributions on the GPU, called from Python. About 2.5x faster than standard libraries.",
+      fr: "Des lois de probabilité calculées sur GPU et appelées depuis Python. Environ 2,5 fois plus rapide que les bibliothèques standard.",
+    },
+    tech: "C++ · CUDA · PyBind11 · Python",
+    href: "https://github.com/OpenForge-Foundation/probforge",
+    dates: { en: "Dec 2025 – Present", fr: "Déc. 2025 – aujourd’hui" },
+    en: "A probability and statistics library written in C++ and CUDA, with a Python API on top. It covers twelve distributions so far, and running them on the GPU makes it about 2.5x faster than standard libraries. You may have seen it as fastdist; it’s now part of OpenForge.",
+    fr: "Une bibliothèque de probabilités et de statistiques écrite en C++ et en CUDA, avec une API Python par-dessus. Elle couvre douze lois pour l’instant, et le calcul sur GPU la rend environ 2,5 fois plus rapide que les bibliothèques standard. Vous l’avez peut-être connue sous le nom de fastdist ; elle fait maintenant partie d’OpenForge.",
+    links: [openforge],
   },
   {
-    name: "math-meets-code",
-    tech: "Python · Jupyter",
-    href: "https://github.com/ghosteau/math-meets-code",
-    accent: "cyan",
-    en: "A running exploration of mathematics through code — linear algebra, probability, analysis, and more.",
-    fr: "Une exploration continue des mathématiques par le code — algèbre linéaire, probabilités, analyse, et plus encore.",
+    name: "physicsforge",
+    summary: {
+      en: "The laws of physics in C++, callable from Python. Brand new, and still taking shape.",
+      fr: "Les lois de la physique en C++, accessibles depuis Python. Tout nouveau, et encore en chantier.",
+    },
+    tech: "C++20 · Python · NumPy",
+    href: "https://github.com/OpenForge-Foundation/physicsforge",
+    dates: { en: "Nov 2026 – Present", fr: "Nov. 2026 – aujourd’hui" },
+    en: "The younger sibling of probforge. It’s going to cover mechanics, electromagnetism, thermodynamics, quantum, and relativity, along with the numerical methods you need to use them. Everything is in SI units, and an impossible input raises an error instead of returning a wrong answer. The first version is still in progress.",
+    fr: "La petite sœur de probforge. Au programme : la mécanique, l’électromagnétisme, la thermodynamique, la physique quantique et la relativité, avec les méthodes numériques qui vont avec. Tout est en unités SI, et une valeur impossible déclenche une erreur plutôt qu’un mauvais résultat. La première version est encore en chantier.",
+    links: [openforge],
   },
   {
     name: "PittAPI",
+    summary: {
+      en: "An open-source way to get at Pitt’s data, with 100+ GitHub stars. I built its study room reservations.",
+      fr: "Un accès open source aux données de Pitt, avec plus de 100 étoiles sur GitHub. J’y ai créé la réservation de salles d’étude.",
+    },
     tech: "Python · BeautifulSoup · Requests",
     href: "https://github.com/pittcsc/PittAPI",
-    accent: "emerald",
     dates: { en: "May 2024 – Present", fr: "Mai 2024 – aujourd’hui" },
-    en: "Open-source Python library (100+ GitHub stars) for programmatic access to Pitt course, dining, library, and shuttle data. Shipped full study room reservation support end-to-end.",
-    fr: "Bibliothèque Python open-source (100+ étoiles GitHub) pour un accès programmatique aux données de cours, restauration, bibliothèque et navettes de Pitt. Ajout complet de la réservation de salles d'étude, de bout en bout.",
+    en: "A Python library for Pitt’s course, dining, library, and shuttle data, used by apps for Pitt students. I added study room reservations from start to finish: checking what’s free, booking a room, and canceling.",
+    fr: "Une bibliothèque Python qui donne accès aux cours, aux restaurants, aux bibliothèques et aux navettes de Pitt, et qui sert à des applications destinées aux étudiants. J’y ai ajouté la réservation de salles d’étude, de A à Z : voir les disponibilités, réserver, annuler.",
   },
 ];
 
-/* ── coursework ── */
-export const courses: { en: string; fr: string }[] = [
-  { en: "Deep Learning", fr: "Apprentissage profond" },
-  { en: "Computer Vision", fr: "Vision par ordinateur" },
-  { en: "Algorithms & Data Structures", fr: "Algorithmes & structures de données" },
-  { en: "Systems Software", fr: "Logiciels système" },
-  { en: "Computer Organization & Assembly", fr: "Architecture & assembleur" },
-  { en: "Operating Systems", fr: "Systèmes d'exploitation" },
-  { en: "Signals & Systems", fr: "Signaux & systèmes" },
-  { en: "AI & Big Data", fr: "IA & big data" },
-  { en: "Microprocessors", fr: "Microprocesseurs" },
-  { en: "Physics", fr: "Physique" },
-  { en: "Statistics", fr: "Statistiques" },
+/* ── coursework ── each class has a drawing in course-drawings.ts. `ensea`
+   marks the ones taken in Cergy; the rest are at Pitt. No dates on any. */
+export const courses: Record<CourseId, { en: string; fr: string; ensea?: boolean }> = {
+  "deep-learning": { en: "Deep Learning", fr: "Apprentissage profond" },
+  "computer-vision": { en: "Computer Vision", fr: "Vision par ordinateur" },
+  "big-data": { en: "AI & Big Data", fr: "IA et mégadonnées", ensea: true },
+  "linear-algebra": { en: "Linear Algebra", fr: "Algèbre linéaire" },
+  "differential-equations": { en: "Differential Equations", fr: "Équations différentielles" },
+  optimization: { en: "Optimization", fr: "Optimisation" },
+  probability: { en: "Probability", fr: "Probabilités" },
+  statistics: { en: "Statistics", fr: "Statistiques" },
+  signals: { en: "Signals & Systems", fr: "Signaux et systèmes", ensea: true },
+  physics: { en: "Physics", fr: "Physique" },
+  algorithms: { en: "Algorithms & Data Structures", fr: "Algorithmes et structures de données" },
+  "formal-methods": { en: "Formal Methods", fr: "Méthodes formelles" },
+  "systems-software": { en: "Systems Software", fr: "Programmation système" },
+  "computer-organization": { en: "Computer Organization & Assembly", fr: "Architecture des ordinateurs et assembleur" },
+  "operating-systems": { en: "Operating Systems", fr: "Systèmes d’exploitation", ensea: true },
+  microprocessors: { en: "Microprocessors", fr: "Microprocesseurs", ensea: true },
+  cryptography: { en: "Cryptography & Network Security", fr: "Cryptographie et sécurité des réseaux" },
+  "mathematical-statistics": { en: "Mathematical Statistics", fr: "Statistique mathématique" },
+  "data-science": { en: "Data Science", fr: "Science des données" },
+  "team-project": { en: "Team Project Design", fr: "Projet en équipe" },
+};
+
+export const courseGroups: { accent: string; en: string; fr: string; courses: CourseId[] }[] = [
+  { accent: "violet", en: "Models & data", fr: "Modèles et données", courses: ["deep-learning", "computer-vision", "big-data", "data-science"] },
+  { accent: "gold", en: "Math & physics", fr: "Maths et physique", courses: ["linear-algebra", "differential-equations", "optimization", "probability", "statistics", "mathematical-statistics", "signals", "physics"] },
+  { accent: "blue", en: "Computer science", fr: "Informatique", courses: ["algorithms", "cryptography", "formal-methods", "systems-software", "computer-organization", "operating-systems", "microprocessors", "team-project"] },
 ];
 
-/* ── research ── */
-export const research: {
-  accent: Accent;
-  en: { title: string; sub: string; body: string };
-  fr: { title: string; sub: string; body: string };
-}[] = [
-  {
-    accent: "emerald",
-    en: {
-      title: "Conversational AI for Smart Home Devices",
-      sub: "NLP & AI · Pitt School of Computing · 2024–2025",
-      body: "Collaborated with PhD students and faculty to develop LLM-enhanced conversational AI for smart home environments. Integrated ChatGPT with the Alexa API via Python and NodeJS. Studied how diverse communities interact with AI-driven home technology and presented findings to faculty.",
-    },
-    fr: {
-      title: "IA conversationnelle pour la maison connectée",
-      sub: "TAL & IA · Pitt School of Computing · 2024–2025",
-      body: "Collaboration avec des doctorants et des enseignants pour développer une IA conversationnelle améliorée par LLM pour les environnements domotiques. Intégration de ChatGPT à l'API Alexa via Python et NodeJS. Étude des interactions de communautés diverses avec la domotique pilotée par l'IA, avec présentation au corps enseignant.",
-    },
-  },
-  {
-    accent: "cyan",
-    en: {
-      title: "Virtual Locomotion in VR",
-      sub: "VR Research · Pitt School of Computing · Summer 2024",
-      body: "Researched the effects of different locomotion methods on user experience in virtual reality. Built and optimized immersive Unity environments and wrote C# scripts supporting the research study.",
-    },
-    fr: {
-      title: "Locomotion virtuelle en RV",
-      sub: "Recherche RV · Pitt School of Computing · Été 2024",
-      body: "Recherche sur les effets de différentes méthodes de locomotion sur l'expérience utilisateur en réalité virtuelle. Construction et optimisation d'environnements immersifs sous Unity et écriture de scripts C# pour l'étude.",
-    },
-  },
+/* ── tools ── a one in the matrix means the project's own code, the résumé or
+   Manny says the tool was used there. The rest go in `otherTools`. BNY work is
+   under NDA: tool names only, never what they were for. */
+export const toolPlaces = [
+  { id: "clip", accent: "rose", en: "Album cover research", fr: "Pochettes d’albums" },
+  { id: "embeddings", accent: "violet", en: "Embeddings Visualizer", fr: "Embeddings Visualizer" },
+  { id: "steve", accent: "green", en: "STEVE", fr: "STEVE" },
+  { id: "physicsforge", accent: "blue", en: "physicsforge", fr: "physicsforge" },
+  { id: "probforge", accent: "ember", en: "probforge", fr: "probforge" },
+  { id: "pittapi", accent: "gold", en: "PittAPI", fr: "PittAPI" },
+  { id: "athletics", accent: "teal", en: "Pitt Athletics", fr: "Pitt Athletics" },
+  { id: "bny", accent: "teal", en: "BNY", fr: "BNY" },
+  { id: "vr", accent: "teal", en: "VR research", fr: "Recherche en RV" },
+  { id: "classes", accent: "teal", en: "Classes", fr: "Cours" },
+] as const;
+type ToolPlace = (typeof toolPlaces)[number]["id"];
+
+export const toolMatrix: { name: string; fr?: string; places: ToolPlace[] }[] = [
+  { name: "Python", places: ["clip", "embeddings", "steve", "physicsforge", "probforge", "pittapi", "athletics"] },
+  { name: "NumPy", places: ["clip", "embeddings", "steve", "physicsforge", "probforge", "athletics"] },
+  { name: "PyTorch", places: ["clip", "embeddings", "steve"] },
+  { name: "Transformers", places: ["clip", "embeddings"] },
+  { name: "scikit-learn", places: ["clip", "embeddings"] },
+  { name: "Pandas", places: ["clip", "steve", "athletics"] },
+  { name: "SciPy", places: ["athletics"] },
+  { name: "ONNX Runtime", places: ["steve"] },
+  { name: "C++", places: ["physicsforge", "probforge"] },
+  { name: "CUDA", places: ["probforge"] },
+  { name: "Java", places: ["steve", "bny"] },
+  { name: "SQL", places: ["athletics", "bny"] },
+  { name: "AWS", places: ["athletics"] },
+  { name: "Snowflake", places: ["athletics"] },
+  { name: "Spring", places: ["bny"] },
+  { name: "Kafka", places: ["bny"] },
+  { name: "C#", places: ["vr"] },
+  { name: "R", places: ["classes"] },
+  { name: "C", places: ["classes"] },
+  { name: "Assembly", fr: "Assembleur", places: ["classes"] },
+];
+export const otherTools = ["LaTeX", "Spark"];
+
+/* ── awards ── `petals` picks the rosette (components/awards.tsx). */
+export const awards: { en: string; fr: string; note?: Partial<Record<Lang, string>>; petals: number; accent: string }[] = [
+  { en: "Dean’s List", fr: "Dean’s List", note: { fr: "Liste d’honneur du doyen" }, petals: 8, accent: "gold" },
+  { en: "French Dedication Award", fr: "French Dedication Award", petals: 3, accent: "rose" },
+  { en: "EU Economic Project Award", fr: "EU Economic Project Award", petals: 12, accent: "blue" }, // the EU flag has twelve stars
+  { en: "All-Academic Athlete", fr: "All-Academic Athlete", note: { en: "High school, 2022 and 2023", fr: "École secondaire, 2022 et 2023" }, petals: 5, accent: "green" },
 ];
 
-/* ── UI strings ── */
-export const ui = {
+/* ── VR research, shown after the jobs on the homepage ── */
+export const vr = {
   en: {
-    nav: { about: "about", experience: "experience", projects: "projects", research: "research", music: "music", resume: "résumé", blog: "blog", photos: "photos" },
-    heroKicker: "Pittsburgh, PA · Pitt '27",
-    heroRoles: [
-      "aspiring AI researcher",
-      "data & systems engineer",
-      "drummer & composer",
-      "poet at heart",
-      "LeetCode grinder",
-      "history & philosophy nerd",
-      "Pittsburgh faithful",
-    ],
-    heroTagline:
-      "Aspiring polymath. I work at the intersection of machine learning, systems, and data — but I'm equally drawn to math, history, philosophy, and more. I care about ideas as much as what you build with them.",
-    quote: "Fortis imaginatio generat casum.",
-    quoteAttr: "— Montaigne, On the Power of Imagination · a strong imagination begets the event",
-    flags: { usa: "United States", quebec: "Québec", france: "France" },
-    ctaEmail: "Email",
-    sectionAbout: "01 — about",
-    aboutHeadingTop: "Researcher by instinct,",
-    aboutHeadingBottom: "generalist by design.",
-    aboutP1:
-      "I'm Manny — a Data Science & Computer Science student at the University of Pittsburgh, with a minor in French. I spent last semester on exchange at ENSEA in Cergy, France, and I'm back in Pittsburgh now, having just wrapped a second summer engineering at BNY. My work sits at the intersection of machine learning, systems programming, and data engineering — I'm drawn to problems that are both mathematically interesting and practically hard.",
-    aboutP2:
-      "Outside of engineering I read research papers, philosophy and history, think seriously about physics and mathematics for their own sake, grind LeetCode for the pure joy of a clean algorithm, write poetry, and make music. I find the connections between fields as interesting as the fields themselves.",
-    facts: [
-      { label: "Currently", value: "Back at Pitt, Pittsburgh PA · Pitt '27" },
-      { label: "Studying", value: "Data Science + Computer Science @ Pitt · French minor" },
-      { label: "GPA", value: "3.76 · Dean's List" },
-      { label: "Research", value: "NLP, Computer Vision, Deep Learning" },
-      { label: "Programming", value: "Python, C++, Java, R, C#, C, SQL" },
-      { label: "Languages", value: "English & French" },
-      { label: "Algorithms", value: "LeetCode grinder — DP, graphs, the classics" },
-      { label: "Goal", value: "Undergraduate → PhD / Masters → AI Research" },
-      { label: "Sports", value: "Pittsburgh faithful — black & gold, every season" },
-      { label: "Also", value: "Drummer · Poet · All-Academic Athlete" },
-    ],
-    rootsLabel: "Ties",
-    coursework: "coursework",
-    connectionsHeading: "how it connects",
-    connectionsBlurb:
-      "The fields I care about aren't separate tracks — they keep borrowing from each other. Here's the shape of it.",
-    sectionExp: "02 — experience",
-    sectionProj: "03 — projects",
-    viewAll: "view all on github",
-    sectionResearch: "04 — research",
-    researchInterests: "Current interests: deep learning, NLP, computer vision, GPU computing.",
-    gamesHeading: "also into",
-    sectionMusic: "05 — music",
-    musicHeading: "Drums, composition,",
-    musicHeadingAccent: "and whatever comes next.",
-    musicBlurb:
-      "Before the code, there was rhythm. I composed much of this album and played the drums on it — music is one of the ways I think through ideas. More to come.",
-    musicSoon: "more on the way",
-    musicListen: "Listen on Spotify",
-    scroll: "scroll",
-    footerTag: "Pittsburgh · Building things",
+    role: "VR Research",
+    period: "Summer 2024",
+    highlight: "How different ways of moving through virtual reality change the experience.",
+    body: "The question was how the way you move around in virtual reality changes the experience. I built and optimized the Unity environments and wrote the C# scripts behind the study.",
   },
   fr: {
-    nav: { about: "à propos", experience: "expérience", projects: "projets", research: "recherche", music: "musique", resume: "CV", blog: "blog", photos: "photos" },
-    heroKicker: "Pittsburgh, PA · Pitt '27",
-    heroRoles: [
-      "chercheur en IA en devenir",
-      "ingénieur données & systèmes",
-      "batteur & compositeur",
-      "poète dans l'âme",
-      "accro à LeetCode",
-      "passionné d'histoire & de philo",
-      "fidèle à Pittsburgh",
-    ],
-    heroTagline:
-      "Polymathe en devenir. Je travaille à l'intersection de l'apprentissage automatique, des systèmes et des données — mais les maths, l'histoire et la philosophie m'attirent tout autant. Je tiens aux idées autant qu'à ce qu'on en construit.",
-    quote: "Fortis imaginatio generat casum.",
-    quoteAttr: "— Montaigne, De la force de l'imagination · une imagination forte engendre l'événement",
-    flags: { usa: "États-Unis", quebec: "Québec", france: "France" },
-    ctaEmail: "Email",
-    sectionAbout: "01 — à propos",
-    aboutHeadingTop: "Chercheur par instinct,",
-    aboutHeadingBottom: "généraliste par choix.",
-    aboutP1:
-      "Je m'appelle Manny — étudiant en science des données et informatique à l'Université de Pittsburgh, avec une mineure en français. J'ai passé le semestre dernier en échange à l'ENSEA de Cergy, en France, et je suis de retour à Pittsburgh, après un deuxième été en ingénierie chez BNY. Mon travail se situe à l'intersection de l'apprentissage automatique, de la programmation système et de l'ingénierie de données — j'aime les problèmes à la fois mathématiquement intéressants et concrètement difficiles.",
-    aboutP2:
-      "En dehors de l'ingénierie, je lis des articles de recherche, de la philosophie et de l'histoire, je réfléchis sérieusement à la physique et aux mathématiques pour elles-mêmes, je m'entraîne sur LeetCode pour le pur plaisir d'un algorithme élégant, j'écris de la poésie et je fais de la musique. Les liens entre les domaines m'intéressent autant que les domaines eux-mêmes.",
-    facts: [
-      { label: "Actuellement", value: "De retour à Pitt, Pittsburgh PA · promo 2027" },
-      { label: "Études", value: "Science des données + Informatique @ Pitt · mineure en français" },
-      { label: "Moyenne", value: "3,76 · Dean's List" },
-      { label: "Recherche", value: "TAL, vision par ordinateur, apprentissage profond" },
-      { label: "Programmation", value: "Python, C++, Java, R, C#, C, SQL" },
-      { label: "Langues", value: "Anglais & Français" },
-      { label: "Algorithmes", value: "Accro à LeetCode — prog. dynamique, graphes, les classiques" },
-      { label: "Objectif", value: "Licence → Doctorat / Master → Recherche en IA" },
-      { label: "Sports", value: "Fidèle à Pittsburgh — noir et or, en toute saison" },
-      { label: "Aussi", value: "Batteur · Poète · Athlète académique" },
-    ],
-    rootsLabel: "Attaches",
-    coursework: "cours suivis",
-    connectionsHeading: "les liens",
-    connectionsBlurb:
-      "Les domaines qui me tiennent à cœur ne sont pas des voies séparées — ils s'empruntent constamment les uns aux autres. Voici la forme que ça prend.",
-    sectionExp: "02 — expérience",
-    sectionProj: "03 — projets",
-    viewAll: "voir tout sur github",
-    sectionResearch: "04 — recherche",
-    researchInterests: "Intérêts actuels : apprentissage profond, TAL, vision par ordinateur, calcul GPU.",
-    gamesHeading: "aussi fan de",
-    sectionMusic: "05 — musique",
-    musicHeading: "Batterie, composition,",
-    musicHeadingAccent: "et la suite.",
-    musicBlurb:
-      "Avant le code, il y avait le rythme. J'ai composé une grande partie de cet album et j'y ai joué de la batterie — la musique est une de mes façons de réfléchir. D'autres projets à venir.",
-    musicSoon: "d'autres à venir",
-    musicListen: "Écouter sur Spotify",
-    scroll: "défiler",
-    footerTag: "Pittsburgh · Je construis des choses",
+    role: "Recherche en réalité virtuelle",
+    period: "Été 2024",
+    highlight: "Comment la façon de se déplacer en réalité virtuelle change l’expérience.",
+    body: "La question : en quoi la façon de se déplacer en réalité virtuelle change-t-elle l’expérience ? J’ai créé et optimisé les environnements Unity et écrit les scripts C# de l’étude.",
   },
-} satisfies Record<Lang, unknown>;
+};
 
 /* ── favorite games (original pixel homages, mapped by key) ── */
 export const games: { key: string; label: string }[] = [
@@ -364,7 +340,9 @@ export const SPOTIFY_ALBUM_ID = "05v0il6BwD1Pge2k69NQVa";
    newsletter is coming and points to RSS instead of showing a form that
    goes nowhere. To launch, set one of:
      { provider: "substack",   handle: "yourname" }  → yourname.substack.com
-     { provider: "buttondown", handle: "yourname" }  → buttondown.com/yourname */
+     { provider: "buttondown", handle: "yourname" }  → buttondown.com/yourname
+   Buttondown posts a form, so also allow it under `form-action` in
+   next.config.ts, or the browser will block the signup. */
 export const newsletter: { provider: "substack" | "buttondown" | null; handle: string } = {
   provider: "substack",
   handle: "emmanuelmcgrail",

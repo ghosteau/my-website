@@ -1,6 +1,7 @@
 "use client";
 
 import { Arrow } from "../components/arrow";
+import { SiteFooter } from "../components/footer";
 import { useLang } from "../components/lang";
 import { SiteNav } from "../components/nav";
 import { Newsletter } from "../components/newsletter";
@@ -8,27 +9,25 @@ import { youtubeChannel } from "../content";
 
 const copy = {
   en: {
-    meta: "Video",
     title: "Watch",
-    intro: "Video essays and technical tutorials. The essays take on the same questions as the notebook, with room to show rather than describe. The tutorials walk through things I’ve built, code included.",
+    intro: "Video essays and tutorials. The essays pick up the same questions as my writing, except here I get to show you. The tutorials walk through things I’ve built, code included.",
     formats: [
       { name: "Video essays", body: "Longer pieces on AI, technology, history, and whatever else won’t leave me alone." },
-      { name: "Tutorials", body: "Step-by-step builds: models, GPU code, data tools, and the reasoning behind each choice." },
+      { name: "Tutorials", body: "Building things step by step: models, data tools, the math behind them, and why I made each choice." },
     ],
     status: "Coming soon",
-    statusBody: "Nothing is published yet. The first video will be announced here and in the notebook.",
+    statusBody: "Nothing’s up yet. I’ll announce the first video here and on the writing page.",
     channel: "YouTube channel",
   },
   fr: {
-    meta: "Vidéo",
     title: "Vidéos",
-    intro: "Des essais vidéo et des tutoriels techniques. Les essais abordent les mêmes questions que le carnet, avec la place de montrer plutôt que de décrire. Les tutoriels reprennent pas à pas ce que j’ai construit, code compris.",
+    intro: "Des essais vidéo et des tutoriels. Les essais reprennent les questions de mes textes, sauf qu’ici, je peux vous montrer. Les tutoriels refont pas à pas ce que j’ai créé, code compris.",
     formats: [
       { name: "Essais vidéo", body: "Des formats plus longs sur l’IA, la technologie, l’histoire et tout ce qui me trotte dans la tête." },
-      { name: "Tutoriels", body: "Des projets construits pas à pas : modèles, code GPU, outils de données, et le raisonnement derrière chaque choix." },
+      { name: "Tutoriels", body: "Des projets montés étape par étape : des modèles, des outils de données, les maths derrière, et le pourquoi de chaque choix." },
     ],
     status: "Bientôt",
-    statusBody: "Rien n’est encore publié. La première vidéo sera annoncée ici et dans le carnet.",
+    statusBody: "Rien en ligne pour l’instant. J’annoncerai la première vidéo ici et sur la page des écrits.",
     channel: "Chaîne YouTube",
   },
 };
@@ -38,37 +37,33 @@ export default function Watch() {
   const c = copy[lang];
 
   return (
-    <main className="site-canvas journal-home">
+    <main className="site-canvas">
       <SiteNav />
-      <section className="content-rail watch-page page-enter" aria-labelledby="watch-title">
-        <header className="journal-section-heading">
-          <div>
-            <p className="journal-meta">{c.meta}</p>
-            <h1 id="watch-title">{c.title}</h1>
-          </div>
+      <section className="content-rail page page-enter" aria-labelledby="watch-title">
+        <header className="page-head">
+          <h1 id="watch-title">{c.title}</h1>
           <p>{c.intro}</p>
         </header>
 
-        <div className="watch-status" role="status">
-          <span>{c.status}</span>
-          <p>{c.statusBody}</p>
-          {youtubeChannel && (
-            <a href={youtubeChannel} target="_blank" rel="noopener noreferrer">{c.channel} <Arrow /></a>
-          )}
+        <div className="section">
+          <h2 className="section-title">{c.status}</h2>
+          <div className="section-body">
+            <p className="resume-line">{c.statusBody}</p>
+            {youtubeChannel && (
+              <a className="more" href={youtubeChannel} target="_blank" rel="noopener noreferrer">{c.channel} <Arrow /></a>
+            )}
+          </div>
         </div>
-
-        <ul className="watch-formats">
-          {c.formats.map((format, i) => (
-            <li key={format.name}>
-              <span className="project-number">0{i + 1}</span>
-              <h2>{format.name}</h2>
-              <p>{format.body}</p>
-            </li>
-          ))}
-        </ul>
+        {c.formats.map((format) => (
+          <div className="section" key={format.name}>
+            <h2 className="section-title">{format.name}</h2>
+            <p className="resume-line">{format.body}</p>
+          </div>
+        ))}
 
         <Newsletter lang={lang} />
       </section>
+      <SiteFooter lang={lang} />
     </main>
   );
 }

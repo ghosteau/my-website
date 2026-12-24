@@ -1,26 +1,23 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Arrow } from "../components/arrow";
+import { SiteFooter } from "../components/footer";
 import { useLang, type Lang } from "../components/lang";
 import { SiteNav } from "../components/nav";
 
 const copy = {
   en: {
-    kicker: "photos",
-    title: "Moments",
-    intro: "A visual journal of places I have lived, places I keep returning to, and trips that stayed with me long after I came home.",
-    more: "More moments on the way.",
-    hint: "Swipe, use the arrows, or choose a frame",
+    title: "Photos",
+    intro: "Places I’ve lived, places I keep going back to, and trips that stayed with me.",
+    more: "More photos on the way.",
     choose: "Choose a place",
   },
   fr: {
-    kicker: "photos",
-    title: "Moments",
-    intro: "Un journal visuel des lieux où j’ai vécu, de ceux où je reviens et des voyages qui me sont restés longtemps après le retour.",
-    more: "D’autres moments arrivent bientôt.",
-    hint: "Balayez, utilisez les flèches ou choisissez une image",
+    title: "Photos",
+    intro: "Les endroits où j’ai vécu, ceux où je retourne sans cesse et les voyages qui m’ont marqué.",
+    more: "D’autres photos arrivent bientôt.",
     choose: "Choisir un lieu",
   },
 };
@@ -51,15 +48,15 @@ const moments: Moment[] = [
     fit: "contain",
     en: {
       caption: "Paris & Île-de-France",
-      date: "January — May 2026",
+      date: "January to May 2026",
       blurb:
-        "For five months, Île-de-France became ordinary life. Cergy was home base; Paris was the wider orbit—the RER to ENSEA, long walks after class, bad directions, better conversations, and a growing list of places I wanted to understand rather than merely photograph.",
+        "For five months, this was just everyday life. Cergy was home base, with the RER to ENSEA, long walks in Paris after class, bad directions, better conversations, and a growing list of places I wanted to understand, not just photograph.",
     },
     fr: {
       caption: "Paris & Île-de-France",
       date: "De janvier à mai 2026",
       blurb:
-        "Pendant cinq mois, l’Île-de-France est devenue mon quotidien. Cergy était mon point d’ancrage ; Paris, mon horizon plus large—le RER vers l’ENSEA, les longues marches après les cours, de mauvaises directions, de meilleures conversations et une liste toujours plus longue de lieux à comprendre plutôt qu’à simplement photographier.",
+        "Pendant cinq mois, c’était tout simplement mon quotidien. Cergy était mon point de chute, avec le RER vers l’ENSEA, les longues marches dans Paris après les cours, quelques mauvais virages, de belles conversations et une liste toujours plus longue d’endroits à comprendre, et pas seulement à photographier.",
     },
     tags: [
       { key: "france", en: "France", fr: "France" },
@@ -85,13 +82,13 @@ const moments: Moment[] = [
       caption: "Grand Tour du Sud",
       date: "Spring 2026",
       blurb:
-        "From Bonaparte’s landing marker in Saint-Raphaël to the heights of the Calanques, the Palais des Papes in Avignon, and the coast around Villefranche-sur-Mer and Nice. History was everywhere, but so was the light—which is probably why I came home with far too many photographs.",
+        "From Bonaparte’s landing marker in Saint-Raphaël to the heights of the Calanques, the Palais des Papes in Avignon, and the coast around Villefranche-sur-Mer and Nice. History was everywhere, and so was that light, which is probably why I came home with far too many photos.",
     },
     fr: {
       caption: "Grand Tour du Sud",
       date: "Printemps 2026",
       blurb:
-        "Du monument rappelant le débarquement de Bonaparte à Saint-Raphaël jusqu’aux hauteurs des Calanques, au Palais des Papes d’Avignon et à la côte de Villefranche-sur-Mer et de Nice. L’histoire était partout, mais la lumière aussi—ce qui explique sans doute le nombre déraisonnable de photos rapportées.",
+        "Du monument du débarquement de Bonaparte à Saint-Raphaël aux hauteurs des Calanques, en passant par le palais des Papes d’Avignon et la côte autour de Villefranche-sur-Mer et de Nice. L’histoire était partout, et cette lumière aussi. C’est sans doute pour ça que je suis rentré avec beaucoup trop de photos.",
     },
     tags: [
       { key: "france", en: "France", fr: "France" },
@@ -115,13 +112,13 @@ const moments: Moment[] = [
       caption: "Stockholm, Sweden",
       date: "March 2026",
       blurb:
-        "A brief March trip, not a place I lived—and perhaps that is why it remains so sharply framed: the Nordiska museet, the Royal Palace, the Riksdag, Karl XII above Kungsträdgården, and Riddarholmen glowing across broken ice at night.",
+        "A quick trip in March, and maybe that’s why I remember it so clearly: the Nordiska museet, the Royal Palace, the Riksdag, Karl XII above Kungsträdgården, and Riddarholmen glowing across broken ice at night.",
     },
     fr: {
       caption: "Stockholm, Suède",
       date: "Mars 2026",
       blurb:
-        "Un bref voyage en mars, et non un lieu où j’ai vécu—ce qui explique peut-être la netteté du souvenir : le Nordiska museet, le Palais royal, le Riksdag, Karl XII au-dessus de Kungsträdgården et Riddarholmen illuminé sur la glace brisée.",
+        "Un petit voyage en mars, et c’est peut-être pour ça que j’en garde un souvenir aussi net : le Nordiska museet, le palais royal, le Riksdag, Charles XII au-dessus de Kungsträdgården et Riddarholmen qui brille la nuit sur la glace brisée.",
     },
     tags: [
       { key: "sweden", en: "Sweden", fr: "Suède" },
@@ -142,12 +139,12 @@ const moments: Moment[] = [
     en: {
       caption: "Québec City",
       date: "May 27, 2026",
-      blurb: "I arrived curious about the Parliament and left thinking about language, memory, and the particular way Québec tells its own story. The city makes those questions tangible: political history, French in public life, and a culture that feels entirely its own.",
+      blurb: "I went in curious about the Parliament and came out thinking about language, memory, and the way Québec tells its own story. You can feel it all over the city: the political history, French in public life, and a culture that’s entirely its own.",
     },
     fr: {
       caption: "Ville de Québec",
       date: "Le 27 mai 2026",
-      blurb: "Je suis entré au Parlement curieux de l’institution et j’en suis ressorti en réfléchissant à la langue, à la mémoire et à la manière singulière dont le Québec raconte sa propre histoire. La ville rend ces questions concrètes : l’histoire politique, le français dans la vie publique et une culture pleinement distincte.",
+      blurb: "Je suis entré au Parlement par curiosité et j’en suis ressorti en pensant à la langue, à la mémoire et à la façon dont le Québec raconte sa propre histoire. Ça se sent partout dans la ville : l’histoire politique, le français dans la vie publique et une culture qui n’appartient qu’à elle.",
     },
     tags: [
       { key: "quebec", en: "Québec", fr: "Québec" },
@@ -168,12 +165,12 @@ const moments: Moment[] = [
     en: {
       caption: "Stowe, Vermont",
       date: "January 2025",
-      blurb: "Bluebird cold on Mount Mansfield: ice on the rails, fresh tracks, and the American flag holding its ground above the clouds. Skiing is one of the rare things that empties my head completely—there is only the mountain and the next turn.",
+      blurb: "A bluebird day on Mount Mansfield, and a cold one: ice on the rails, fresh tracks, and the American flag holding its ground above the clouds. Skiing is one of the few things that completely clears my head. There’s only the mountain and the next turn.",
     },
     fr: {
       caption: "Stowe, Vermont",
       date: "Janvier 2025",
-      blurb: "Un froid limpide sur le mont Mansfield : du givre sur les rampes, des traces fraîches et le drapeau américain au-dessus des nuages. Le ski est l’une des rares activités qui vide complètement l’esprit—il ne reste que la montagne et le prochain virage.",
+      blurb: "Grand ciel bleu et froid mordant sur le mont Mansfield : du givre sur les rampes, des traces fraîches et le drapeau américain bien droit au-dessus des nuages. Le ski est une des rares choses qui me vident complètement la tête. Il ne reste que la montagne et le prochain virage.",
     },
     tags: [
       { key: "usa", en: "United States", fr: "États-Unis" },
@@ -189,13 +186,13 @@ const moments: Moment[] = [
       caption: "Washington, D.C.",
       date: "November 17, 2025",
       blurb:
-        "At the Rochambeau Memorial—the French general who helped America win its independence—and the U.S. Capitol. A fitting stop for someone with ties on both sides of the Atlantic (and yes, repping Pitt).",
+        "The memorial to Rochambeau, the French general who helped America win its independence, and the U.S. Capitol. A good stop for someone with ties on both sides of the Atlantic. And yes, I’m repping Pitt.",
     },
     fr: {
       caption: "Washington, D.C.",
       date: "Le 17 novembre 2025",
       blurb:
-        "Au mémorial de Rochambeau—le général français qui a aidé l’Amérique à gagner son indépendance—et au Capitole. Un bel arrêt pour quelqu’un avec des attaches des deux côtés de l’Atlantique (et oui, aux couleurs de Pitt).",
+        "Le monument à Rochambeau, le général français qui a aidé les États-Unis à gagner leur indépendance, et le Capitole. Un bel arrêt quand on a des attaches des deux côtés de l’Atlantique. Et oui, je porte les couleurs de Pitt.",
     },
     tags: [
       { key: "usa", en: "United States", fr: "États-Unis" },
@@ -206,9 +203,22 @@ const moments: Moment[] = [
   },
 ];
 
-// Keep the current photo visible until its replacement has fully decoded.
+// Keep the current photo visible until its replacement has fully decoded, then
+// drop it once the new one has faded in: they rarely have the same shape.
 function PhotoFrame({ src, alt, fitClass }: { src: string; alt: string; fitClass: string }) {
   const [frame, setFrame] = useState({ src, alt, previous: "" });
+  const image = useRef<HTMLImageElement>(null);
+
+  // Arriving from another page, decoding a photo this size would stall the
+  // page animation. It waits out of sight, then fades in once it is ready.
+  useLayoutEffect(() => {
+    const el = image.current;
+    if (!el || !document.documentElement.classList.contains("vt-page")) return;
+    const show = () => { el.style.display = ""; };
+    el.style.display = "none";
+    el.decode().then(show, show);
+  }, []);
+
   useEffect(() => {
     let cancelled = false;
     const next = new window.Image();
@@ -220,20 +230,18 @@ function PhotoFrame({ src, alt, fitClass }: { src: string; alt: string; fitClass
   }, [src, alt]);
 
   return <>
-    {frame.previous && <img src={frame.previous} alt="" aria-hidden draggable={false} className={"absolute inset-0 h-full w-full pointer-events-none " + fitClass} /> /* eslint-disable-line @next/next/no-img-element */}
+    {frame.previous && <img key={frame.previous} src={frame.previous} alt="" aria-hidden draggable={false} className={"photo-under " + fitClass} /> /* eslint-disable-line @next/next/no-img-element */}
     {/* eslint-disable-next-line @next/next/no-img-element */}
-    <img key={frame.src} src={frame.src} alt={frame.alt} draggable={false} decoding="async" className={"photo-enter relative block h-full w-full pointer-events-none " + fitClass} />
+    <img ref={image} key={frame.src} src={frame.src} alt={frame.alt} draggable={false} decoding="async" className={"photo-enter " + fitClass} onAnimationEnd={() => setFrame(current => ({ ...current, previous: "" }))} />
   </>;
 }
 
 function MomentViewer({
   moment,
   lang,
-  hint,
 }: {
   moment: Moment;
   lang: Lang;
-  hint: string;
 }) {
   const count = moment.images.length;
   const [index, setIndex] = useState(0);
@@ -270,8 +278,8 @@ function MomentViewer({
   };
 
   return (
-    <div className="grid min-w-0 items-start gap-6 sm:gap-8 lg:grid-cols-[minmax(0,1.45fr)_minmax(280px,.55fr)] lg:gap-10">
-      <div className="min-w-0">
+    <div className="moment">
+      <div>
         <div
           onPointerDown={onPointerDown}
           onPointerMove={(event) => { currentX.current = event.clientX; }}
@@ -282,7 +290,7 @@ function MomentViewer({
             if (event.key === "ArrowRight") go(1);
           }}
           tabIndex={0}
-          className="photo-stage inverse-surface surface group relative w-full min-w-0 max-w-full select-none rounded-[1.15rem] focus:outline-none sm:rounded-[1.5rem]"
+          className="photo-stage"
           style={{ touchAction: "pan-y", aspectRatio: moment.aspect ?? "4 / 3" }}
           role="group"
           aria-label={moment[lang].caption}
@@ -292,86 +300,33 @@ function MomentViewer({
             alt={moment.photoAlt + " " + String(index + 1) + "/" + String(count)}
             fitClass={fitClass}
           />
-          <div className="pointer-events-none absolute inset-x-3 bottom-3 z-10 flex items-end justify-between gap-3 sm:inset-x-5 sm:bottom-5 sm:gap-4">
-            <p className="font-mono text-[10px] uppercase tracking-[0.15em] text-ink/72">
-              {moment[lang].caption}
-            </p>
-            <span
-              aria-atomic="true"
-              aria-live="polite"
-              className="rounded-full border border-ink/15 bg-[#040b14]/60 px-2.5 py-1 font-mono text-[10px] text-ink/70 backdrop-blur-md"
-            >
-              {String(index + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}
-            </span>
-          </div>
-
           {count > 1 && (
             <>
-              <button
-                type="button"
-                onClick={(event) => { event.stopPropagation(); go(-1); }}
-                onPointerDown={(event) => event.stopPropagation()}
-                onPointerUp={(event) => event.stopPropagation()}
-                disabled={index === 0}
-                aria-label="Previous photo"
-                className="absolute left-2 top-1/2 z-20 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full border border-ink/15 bg-[#040b14]/72 text-lg text-ink/85 opacity-100 backdrop-blur-md transition-all enabled:hover:border-turq-300/50 enabled:hover:text-teal-800 disabled:hidden sm:left-4 sm:h-11 sm:w-11 md:opacity-0 md:group-hover:opacity-100 md:group-focus-within:opacity-100"
-              >
-                <Arrow dir="left" />
-              </button>
-              <button
-                type="button"
-                onClick={(event) => { event.stopPropagation(); go(1); }}
-                onPointerDown={(event) => event.stopPropagation()}
-                onPointerUp={(event) => event.stopPropagation()}
-                disabled={index === count - 1}
-                aria-label="Next photo"
-                className="absolute right-2 top-1/2 z-20 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full border border-ink/15 bg-[#040b14]/72 text-lg text-ink/85 opacity-100 backdrop-blur-md transition-all enabled:hover:border-turq-300/50 enabled:hover:text-teal-800 disabled:hidden sm:right-4 sm:h-11 sm:w-11 md:opacity-0 md:group-hover:opacity-100 md:group-focus-within:opacity-100"
-              >
-                <Arrow dir="right" />
-              </button>
+              <button type="button" className="photo-step photo-step--back" onClick={() => go(-1)} disabled={index === 0} aria-label={lang === "en" ? "Previous photo" : "Photo précédente"}><Arrow dir="left" /></button>
+              <button type="button" className="photo-step photo-step--next" onClick={() => go(1)} disabled={index === count - 1} aria-label={lang === "en" ? "Next photo" : "Photo suivante"}><Arrow dir="right" /></button>
             </>
           )}
         </div>
 
         {count > 1 && (
-          <div className="mt-4">
-            <div className="gallery-strip flex snap-x snap-mandatory gap-2 overflow-x-auto pb-2">
+          <>
+            <div className="photo-strip">
               {moment.images.map((src, imageIndex) => (
-                <button
-                  type="button"
-                  key={src}
-                  onClick={() => setIndex(imageIndex)}
-                  aria-label={"Photo " + String(imageIndex + 1)}
-                  aria-current={imageIndex === index ? "true" : undefined}
-                  className={"relative h-14 w-20 shrink-0 snap-start overflow-hidden border transition-[opacity,border-color,box-shadow] duration-200 " + (imageIndex === index ? "border-[var(--signal)] opacity-100 ring-1 ring-[var(--signal)]" : "border-ink/15 opacity-55 hover:opacity-90")}
-                >
-                  <Image
-                    src={src}
-                    alt=""
-                    fill
-                    sizes="80px"
-                    quality={90}
-                    className="object-cover"
-                  />
+                <button type="button" key={src} onClick={() => setIndex(imageIndex)} aria-label={"Photo " + String(imageIndex + 1)} aria-current={imageIndex === index ? "true" : undefined}>
+                  <Image src={src} alt="" fill sizes="80px" quality={75} className="object-cover" />
                 </button>
               ))}
             </div>
-            <p className="mt-2 font-mono text-[9px] uppercase tracking-[0.14em] text-ink/75">{hint}</p>
-          </div>
+            <p className="photo-count" aria-live="polite">{index + 1} / {count}</p>
+          </>
         )}
       </div>
 
-      <aside className="surface min-w-0 rounded-[1.15rem] p-5 sm:rounded-[1.4rem] sm:p-7 lg:sticky lg:top-24 lg:p-8">
-        <p className="eyebrow">{moment[lang].date}</p>
-        <h2 className="editorial-title mt-5 text-4xl leading-[1.02] text-ink">{moment[lang].caption}</h2>
-        <p className="mt-6 text-sm font-normal leading-7 text-ink/75">{moment[lang].blurb}</p>
-        <div className="mt-8 flex flex-wrap gap-2 border-t border-ink/[0.08] pt-6">
-          {moment.tags.map((tag) => (
-            <span key={tag.key} className="chip gap-2">
-              {tag[lang]}
-            </span>
-          ))}
-        </div>
+      <aside>
+        <p className="moment-date">{moment[lang].date}</p>
+        <h2>{moment[lang].caption}</h2>
+        <p>{moment[lang].blurb}</p>
+        <p className="moment-tags">{moment.tags.map((tag) => tag[lang]).join(", ")}</p>
       </aside>
     </div>
   );
@@ -384,44 +339,24 @@ export default function Photos() {
   const active = moments[activeMoment];
 
   return (
-    <main className="site-canvas text-ink">
-      <div className="site-noise" aria-hidden />
+    <main className="site-canvas">
       <SiteNav />
-
-      <section className="content-rail page-enter relative z-10 pb-24 pt-14 md:pt-16">
-        <div className="grid items-end gap-8 border-b border-ink/[0.08] pb-10 md:grid-cols-[1fr_.7fr]">
-          <div>
-            <p className="eyebrow">{c.kicker} / visual archive</p>
-            <h1 className="editorial-title mt-5 text-5xl sm:text-6xl md:text-8xl">{c.title}</h1>
-          </div>
-          <p className="max-w-xl text-sm leading-7 text-ink/75 md:justify-self-end">{c.intro}</p>
+      <section className="content-rail page page-enter">
+        <header className="page-head">
+          <h1>{c.title}</h1>
+          <p>{c.intro}</p>
+        </header>
+        <div className="photo-tabs" role="group" aria-label={c.choose}>
+          {moments.map((moment, index) => (
+            <button type="button" key={moment.images[0]} onClick={() => setActiveMoment(index)} aria-pressed={index === activeMoment} className="photo-place">
+              {moment[lang].caption}
+            </button>
+          ))}
         </div>
-
-        <div className="mt-8">
-          <p className="mb-3 font-mono text-[9px] uppercase tracking-[0.16em] text-ink/75">{c.choose}</p>
-          <div className="gallery-strip flex snap-x snap-mandatory gap-2 overflow-x-auto pb-3">
-            {moments.map((moment, index) => (
-              <button
-                type="button"
-                key={moment.images[0]}
-                onClick={() => setActiveMoment(index)}
-                aria-pressed={index === activeMoment}
-                className="photo-place shrink-0 snap-start transition-colors"
-              >
-                {moment[lang].caption}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <div className="mt-9">
-          <MomentViewer key={active.images[0]} moment={active} lang={lang} hint={c.hint} />
-        </div>
-
-        <div className="mt-16 flex items-center gap-3 border-t border-ink/[0.07] pt-8">
-          <p className="text-sm text-ink/75">{c.more}</p>
-        </div>
+        <MomentViewer key={active.images[0]} moment={active} lang={lang} />
+        <p className="page-end">{c.more}</p>
       </section>
+      <SiteFooter lang={lang} />
     </main>
   );
 }
