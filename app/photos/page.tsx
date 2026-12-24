@@ -203,7 +203,8 @@ const moments: Moment[] = [
   },
 ];
 
-// Keep the current photo visible until its replacement has fully decoded.
+// Keep the current photo visible until its replacement has fully decoded, then
+// drop it once the new one has faded in: they rarely have the same shape.
 function PhotoFrame({ src, alt, fitClass }: { src: string; alt: string; fitClass: string }) {
   const [frame, setFrame] = useState({ src, alt, previous: "" });
   const image = useRef<HTMLImageElement>(null);
@@ -229,9 +230,9 @@ function PhotoFrame({ src, alt, fitClass }: { src: string; alt: string; fitClass
   }, [src, alt]);
 
   return <>
-    {frame.previous && <img src={frame.previous} alt="" aria-hidden draggable={false} className={"photo-under " + fitClass} /> /* eslint-disable-line @next/next/no-img-element */}
+    {frame.previous && <img key={frame.previous} src={frame.previous} alt="" aria-hidden draggable={false} className={"photo-under " + fitClass} /> /* eslint-disable-line @next/next/no-img-element */}
     {/* eslint-disable-next-line @next/next/no-img-element */}
-    <img ref={image} key={frame.src} src={frame.src} alt={frame.alt} draggable={false} decoding="async" className={"photo-enter " + fitClass} />
+    <img ref={image} key={frame.src} src={frame.src} alt={frame.alt} draggable={false} decoding="async" className={"photo-enter " + fitClass} onAnimationEnd={() => setFrame(current => ({ ...current, previous: "" }))} />
   </>;
 }
 
