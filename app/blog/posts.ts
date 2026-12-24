@@ -30,15 +30,15 @@ const entries: Omit<Post, "href">[] = [
     tags: ["essai", "graphes", "théorie des jeux"],
     en: {
       title: "Embouteillages : une lecture d’informaticien",
-      sub: "Why adding a road can slow everyone down, and what Quebec City is trying instead",
+      sub: "Why adding a road can slow everyone down, and what Québec City is trying instead",
       blurb:
-        "My daily drive on Route 65 led me to Braess’s paradox: why a new road can make traffic worse for everyone, a worked example with 4,000 cars, and Google’s Project Green Light in Quebec City.",
+        "My daily drive on Route 65 led me to Braess’s paradox: why a new road can make traffic worse for everyone, a worked example with 4,000 cars, and Google’s Project Green Light in Québec City.",
     },
     fr: {
       title: "Embouteillages : une lecture d’informaticien",
       sub: "Pourquoi ajouter une route peut ralentir tout le monde, et ce que Québec essaie à la place",
       blurb:
-        "Mon trajet quotidien sur la route 65 m’a mené au paradoxe de Braess : pourquoi une nouvelle route peut ralentir tout le monde, un exemple chiffré avec 4 000 voitures et le Project Green Light de Google à Québec.",
+        "Mon trajet quotidien sur la route 65 m’a mené au paradoxe de Braess : pourquoi une nouvelle route peut ralentir tout le monde, un exemple chiffré avec 4 000 voitures et le Project Green Light de Google à Québec.",
     },
   },
   {
@@ -57,7 +57,7 @@ const entries: Omit<Post, "href">[] = [
       title: "L’intelligence artificielle, un an plus tard",
       sub: "Efficacité, jetons et la course mondiale",
       blurb:
-        "Un an après mon premier essai sur l’IA : pourquoi l’efficacité et le coût des jetons dominent désormais l’industrie, où en sont Claude et OpenAI et comment la Chine a redessiné la course.",
+        "Un an après mon premier essai sur l’IA : pourquoi l’efficacité et le coût des jetons dominent désormais l’industrie, où en sont Claude et OpenAI et comment la Chine a redessiné la course.",
     },
   },
   {
@@ -70,13 +70,13 @@ const entries: Omit<Post, "href">[] = [
       title: "The Vast World of Generative Artificial Intelligence",
       sub: "The ascent of deep learning and its effects",
       blurb:
-        "How modern generative models work—from 1965’s earliest deep networks to transformers—and the social and ethical questions that come with them.",
+        "How modern generative models work, from the earliest deep networks of 1965 to transformers, and the social and ethical questions that come with them.",
     },
     fr: {
       title: "The Vast World of Generative Artificial Intelligence",
       sub: "L’essor de l’apprentissage profond et ses effets",
       blurb:
-        "Comment fonctionnent les modèles génératifs modernes—des premiers réseaux profonds de 1965 aux transformers—et les questions sociales et éthiques qu’ils soulèvent.",
+        "Comment fonctionnent les modèles génératifs d’aujourd’hui, des premiers réseaux profonds de 1965 aux Transformers, et les questions sociales et éthiques qu’ils soulèvent.",
     },
   },
 ];

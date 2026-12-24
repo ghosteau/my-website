@@ -2,125 +2,205 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useLang, type Lang } from "./components/lang";
+import { useLang } from "./components/lang";
 import { SiteNav } from "./components/nav";
-import { ConnectionsGraph } from "./components/graph";
-import { courses, experience, projects, research, SPOTIFY_ALBUM_ID, ui } from "./content";
+import { experience, OPENFORGE, ranges, SPOTIFY_ALBUM_ID, vr } from "./content";
 import { posts, titleTransition } from "./blog/posts";
-import { ChunkDiagram } from "./components/chunk-diagram";
-import { Disclosure } from "./components/disclosure";
 import { Arrow } from "./components/arrow";
+import { Courses } from "./components/courses";
+import { Disclosure } from "./components/disclosure";
+import { EmailLink } from "./components/email-link";
+import { ProjectIndex } from "./components/project-index";
+import { SiteFooter } from "./components/footer";
+import { Hero } from "./components/hero";
+import { Ties } from "./components/ties";
+
+const EMAIL = "mcgrailmanny@gmail.com";
 
 const copy = {
   en: {
-    intro: "I study computer science and data science at the University of Pittsburgh. I build machine-learning tools, work on data systems, and study what models actually understand.",
-    personal: "Also a drummer, an Anglophone and Francophone writer and speaker, and an incurable reader of history. This is where I keep my work and a few things from the rest of my life.",
-    work: "Selected work", workNote: "Models, tools, and the systems behind them.",
-    featured: "Generative modeling", steveTitle: "Teaching a model to build terrain.",
-    steve: "STEVE learns the structure of Minecraft worlds and generates a full chunk in a single forward pass. I built the pipeline from voxel data to an ONNX model, with lightweight fine-tuning for new terrain styles. The trained model and the chunk dataset are both open on Hugging Face.",
-    source: "Source", model: "Model", dataset: "Dataset", detail: "Technical details", all: "All repositories",
-    now: "At Pitt", nowText: "Computer vision research: can models like OpenAI’s CLIP recognize a record label from its album covers?",
-    portrait: "A semester in France. Fontainebleau, spring 2026.",
-    experience: "Experience", experienceNote: "Research and engineering, in practice.", resume: "Full résumé",
-    writing: "From the notebook", writingNote: "Essays in English and French.", allWriting: "All writing",
-    about: "A little further afield", aboutNote: "Pittsburgh, France, and the connections in between.",
-    aboutBody: "I spent a semester at ENSEA in Cergy, with time for Paris and the Mediterranean along the way. Back in Pittsburgh, I’m just as happy at a game at PNC Park as I am working through a difficult problem.",
-    music: "Vigilance", musicBody: "I composed much of this album and played drums on it.", listen: "Listen on Spotify", player: "Open album player",
-    photos: "Photo journal", research: "Earlier research", connections: "How my interests connect", coursework: "Selected coursework",
-    contact: "Get in touch.", contactBody: "For research, engineering, or a conversation about something interesting.",
-    footer: "Emmanuel McGrail · Pittsburgh", back: "Back to top", training: "Training data", parameters: "Parameters", output: "Output", inference: "Inference", pass: "One forward pass",
+    work: "Projects",
+    openSource: "The code for all of these is public, and most of them are still growing. I love open source because people who’ve never met can make the same thing better. Got an idea, or found a bug? Jump in.",
+    allWork: "More on GitHub",
+    experience: "Experience",
+    onGitHub: "OpenForge on GitHub",
+    fullResume: "Full résumé",
+    writing: "Writing",
+    allWriting: "Everything I’ve written",
+    videos: "Videos",
+    next: "More essays are on the way, and maybe a few videos too.",
+    about: "About",
+    personal: "Also a drummer, an Anglophone and Francophone writer and speaker, and an incurable reader of history.",
+    aboutBody: "I came to Pitt for math, and an intro programming class in R is what pulled me into computing. What I like most is still the theory: what a model has really learned, why it works, and the math underneath. I have a soft spot for linear algebra, and differential equations aren’t far behind.",
+    interests: "Outside of work I read philosophy and research papers, do physics and LeetCode for fun, write poetry, and make music. I’m as happy at a ballgame as I am stuck on a hard problem.",
+    photos: "More photos",
+    music: "I wrote much of the album Vigilance, and that’s me on drums.",
+    listen: "Listen on Spotify",
+    player: "Play the album here",
+    coursework: "Coursework",
+    contact: "Contact",
+    contactBody: "Research, engineering, or just something interesting: I’d love to hear from you.",
+    alts: ["Manny at a window in Château de Fontainebleau", "The Eiffel Tower from the Seine", "PNC Park and Pittsburgh’s skyline"],
+    places: ["Fontainebleau", "Paris", "Pittsburgh"],
   },
   fr: {
-    intro: "J’étudie l’informatique et la science des données à l’Université de Pittsburgh. Je conçois des outils d’apprentissage automatique, développe des systèmes de données et étudie ce que les modèles comprennent réellement.",
-    personal: "Également batteur, anglophone et francophone à l’écrit comme à l’oral, et lecteur passionné d’histoire. Je rassemble ici mes projets et quelques morceaux de ma vie en dehors du travail.",
-    work: "Projets choisis", workNote: "Des modèles, des outils et les systèmes qui les font fonctionner.",
-    featured: "Modélisation générative", steveTitle: "Apprendre à un modèle à créer du terrain.",
-    steve: "STEVE apprend la structure des mondes Minecraft et génère un chunk complet en un seul passage. J’ai construit le pipeline, des données voxel au modèle ONNX, avec un ajustement léger pour de nouveaux styles de terrain. Le modèle entraîné et le jeu de chunks sont tous deux en libre accès sur Hugging Face.",
-    source: "Code source", model: "Modèle", dataset: "Données", detail: "Détails techniques", all: "Tous les dépôts",
-    now: "À Pitt", nowText: "Recherche en vision par ordinateur : des modèles comme CLIP d’OpenAI peuvent-ils reconnaître un label à partir de ses pochettes ?",
-    portrait: "Un semestre en France. Fontainebleau, printemps 2026.",
-    experience: "Expérience", experienceNote: "La recherche et l’ingénierie, sur le terrain.", resume: "CV complet",
-    writing: "Dans le carnet", writingNote: "Des essais en français et en anglais.", allWriting: "Tous les textes",
-    about: "Un peu plus loin", aboutNote: "Pittsburgh, la France et les liens entre les deux.",
-    aboutBody: "J’ai passé un semestre à l’ENSEA de Cergy, avec des escapades à Paris et en Méditerranée. De retour à Pittsburgh, je suis aussi heureux devant un match au PNC Park que face à un problème difficile.",
-    music: "Vigilance", musicBody: "J’ai composé une grande partie de cet album et j’y ai joué de la batterie.", listen: "Écouter sur Spotify", player: "Ouvrir le lecteur de l’album",
-    photos: "Journal photo", research: "Recherches précédentes", connections: "Les liens entre mes centres d’intérêt", coursework: "Cours choisis",
-    contact: "Échangeons.", contactBody: "Pour parler de recherche, d’ingénierie ou d’un sujet qui mérite une conversation.",
-    footer: "Emmanuel McGrail · Pittsburgh", back: "En haut", training: "Données d’apprentissage", parameters: "Paramètres", output: "Sortie", inference: "Inférence", pass: "Un seul passage",
+    work: "Projets",
+    openSource: "Le code de tous ces projets est public, et la plupart évoluent encore. Ce que j’aime dans l’open source, c’est que des gens qui ne se sont jamais rencontrés améliorent la même chose. Une idée, un bogue ? Venez y mettre votre grain de sel.",
+    allWork: "Voir aussi GitHub",
+    experience: "Expérience",
+    onGitHub: "OpenForge sur GitHub",
+    fullResume: "CV complet",
+    writing: "Écrits",
+    allWriting: "Tous mes textes",
+    videos: "Vidéos",
+    next: "D’autres textes arrivent, et peut-être quelques vidéos.",
+    about: "À propos",
+    personal: "Aussi batteur, anglophone et francophone à l’écrit comme à l’oral, et incorrigible lecteur d’histoire.",
+    aboutBody: "Je suis arrivé à Pitt pour les maths, et c’est un cours d’introduction à la programmation en R qui m’a attiré vers l’informatique. Ce que je préfère, c’est encore la théorie : ce qu’un modèle a vraiment appris, pourquoi ça marche et les maths qui se cachent dessous. J’ai un faible pour l’algèbre linéaire, et les équations différentielles ne sont pas loin derrière.",
+    interests: "En dehors du travail, je lis de la philosophie et des articles de recherche, je fais de la physique et du LeetCode pour le plaisir, j’écris de la poésie et je compose de la musique. Je suis aussi heureux devant un match de baseball que coincé sur un problème difficile.",
+    photos: "Plus de photos",
+    music: "J’ai composé une bonne partie de l’album Vigilance, et c’est moi à la batterie.",
+    listen: "Écouter sur Spotify",
+    player: "Écouter l’album ici",
+    coursework: "Cours",
+    contact: "Contact",
+    contactBody: "Recherche, ingénierie ou simple curiosité : écrivez-moi, ça me fera plaisir.",
+    alts: ["Emmanuel à une fenêtre du château de Fontainebleau", "La tour Eiffel depuis la Seine", "Le PNC Park et Pittsburgh"],
+    places: ["Fontainebleau", "Paris", "Pittsburgh"],
   },
 };
 
-const summaries = {
-  en: ["Explore transformer token embeddings in 3D, compare neighbors, and inspect the structure behind a model’s vocabulary.", "CUDA-accelerated probabilistic computation behind a Python API. About 2.5× faster than standard libraries.", "University data through a Python library. I added end-to-end study-room reservations."],
-  fr: ["Explorer en 3D les représentations de tokens, comparer leurs voisins et examiner la structure du vocabulaire d’un modèle.", "Du calcul probabiliste accéléré par CUDA, accessible en Python. Environ 2,5 fois plus rapide que les bibliothèques standard.", "Les données universitaires via une bibliothèque Python. J’y ai ajouté la réservation complète de salles d’étude."],
-};
-
-function SectionTitle({ id, title, note }: { id: string; title: string; note: string }) {
-  return <header className="journal-section-heading"><h2 id={id}>{title}</h2><p>{note}</p></header>;
-}
-
-function ProjectLinks({ project, lang }: { project: (typeof projects)[number]; lang: Lang }) {
-  const c = copy[lang];
-  return <div className="journal-links"><a href={project.href} target="_blank" rel="noopener noreferrer">{c.source} <span aria-hidden><Arrow /></span></a>{project.links?.map((link, i) => <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer">{i === 0 ? c.model : c.dataset} <span aria-hidden><Arrow /></span></a>)}</div>;
-}
+const PHOTOS = ["/photos/me/fontainebleau-window.jpg", "/photos/paris/7-eiffel.jpg", "/photos/pittsburgh/pnc-park.jpg"];
 
 export default function Home() {
   const [lang] = useLang();
   const c = copy[lang];
-  const selected = [projects[2], projects[0], projects[5]];
+
   return (
-    <main id="top" className="site-canvas journal-home">
+    <main id="top" className="site-canvas">
       <SiteNav />
       <div className="content-rail">
-        <section className="open-hero" aria-labelledby="intro-title">
-          <div className="hero-topline"><p>{lang === "en" ? "Engineering / Machine learning / Research" : "Ingénierie / Apprentissage automatique / Recherche"}</p><span>Pittsburgh, PA · Pitt ’27</span></div>
-          <h1 id="intro-title">Emmanuel <span>McGrail</span></h1>
-          <div className="hero-spread">
-            <figure className="hero-portrait"><div><Image src="/photos/me/fontainebleau-window.jpg" alt={lang === "en" ? "Manny at a window in Château de Fontainebleau" : "Manny à une fenêtre du château de Fontainebleau"} fill priority quality={90} sizes="(max-width: 700px) 45vw, 240px" /></div><figcaption>Fontainebleau, France · 2026</figcaption></figure>
-            <div className="hero-statement"><p className="hero-hello">{lang === "en" ? "Manny, for short." : "Manny, tout simplement."}</p><p className="journal-lead">{c.intro}</p><p className="journal-personal">{c.personal}</p></div>
-            <div className="hero-directory"><a href="#work"><span>{c.work}</span><span aria-hidden><Arrow dir="down-right" /></span></a><Link href="/resume"><span>{c.resume}</span><span aria-hidden><Arrow /></span></Link><a href="mailto:mcgrailmanny@gmail.com"><span>{lang === "en" ? "Say hello" : "M’écrire"}</span><span aria-hidden><Arrow /></span></a></div>
+        <Hero lang={lang} />
+
+        <section id="work" className="section" aria-labelledby="work-title">
+          <h2 id="work-title" className="section-title">{c.work}</h2>
+          <div className="section-body">
+            <ProjectIndex lang={lang} />
+            <p className="page-end">{c.openSource}</p>
+            <p className="more-links more-links--tight">
+              <a className="more" href="https://github.com/ghosteau" target="_blank" rel="noopener noreferrer">{c.allWork} <Arrow /></a>
+              <a className="more" href={OPENFORGE} target="_blank" rel="noopener noreferrer">OpenForge <Arrow /></a>
+            </p>
           </div>
         </section>
-        <aside className="journal-current"><span>{c.now}</span><p>{c.nowText}</p><a href="#experience">{c.experience} <span aria-hidden><Arrow dir="down" /></span></a></aside>
 
-        <section id="work" className="journal-section" aria-labelledby="work-title">
-          <SectionTitle id="work-title" title={c.work} note={c.workNote} />
-          <article className="featured-study">
-            <div className="feature-copy"><p className="journal-meta">01 / STEVE <span>{c.featured}</span>{projects[1].dates && <span>{projects[1].dates[lang]}</span>}</p><h3>{lang === "en" ? <>From voxels.<br />To worlds.</> : <>Des voxels.<br />Des mondes.</>}</h3><p className="study-body">{c.steve}</p><p className="journal-tech">{projects[1].tech}</p><ProjectLinks project={projects[1]} lang={lang} /><Disclosure className="study-detail" triggerClassName="disclosure-inline" summary={c.detail}><p>{projects[1][lang]}</p></Disclosure></div>
-            <div className="feature-visual"><ChunkDiagram lang={lang} /><dl className="study-spec"><div><dt>{c.training}</dt><dd>~200M voxels</dd></div><div><dt>{c.parameters}</dt><dd>4.6M</dd></div><div><dt>{c.output}</dt><dd>16 × 384 × 16</dd></div><div><dt>{c.inference}</dt><dd>{c.pass}</dd></div></dl></div>
-          </article>
-          <div className="project-index-list">{selected.map((project, i) => <article key={project.name} className="project-entry"><div><span className="project-number">0{i + 2}{project.dates && <span>{project.dates[lang]}</span>}</span><h3>{project.name}</h3><p className="journal-tech">{project.tech}</p></div><div><p>{summaries[lang][i]}</p><Disclosure triggerClassName="disclosure-inline" summary={c.detail}><p>{project[lang]}</p></Disclosure></div><ProjectLinks project={project} lang={lang} /></article>)}</div>
-          <a className="journal-more" href="https://github.com/ghosteau" target="_blank" rel="noopener noreferrer">{c.all} <span aria-hidden><Arrow /></span></a>
-        </section>
-
-        <section id="experience" className="journal-section" aria-labelledby="experience-title">
-          <SectionTitle id="experience-title" title={c.experience} note={c.experienceNote} />
-          <div className="experience-list">{experience.map((item, i) => <Disclosure key={item.org+item.period} className="experience-entry" triggerClassName="experience-summary" defaultOpen={i === 0} summary={<><span className="experience-org">{item.org}<span className="sr-only">, </span><span>{item[lang].role}</span></span><span className="experience-period"><span className="sr-only">, </span>{item.period.split(" · ").map((range, r) => <span key={range}>{r > 0 && <span className="sr-only">{lang === "en" ? " and " : " et "}</span>}{range}</span>)}</span></>}><ul>{item[lang].bullets.map(bullet => <li key={bullet}>{bullet}</li>)}</ul></Disclosure>)}</div>
-          <div className="journal-links"><Link href="/resume">{c.resume} <span aria-hidden><Arrow dir="right" /></span></Link></div>
-          <Disclosure className="research-notes" triggerClassName="disclosure-inline" summary={c.research}>{research.map(item => <article key={item.en.title}><h3>{item[lang].title}</h3><p className="journal-meta">{item[lang].sub}</p><p>{item[lang].body}</p></article>)}</Disclosure>
-        </section>
-
-        <section className="journal-section writing-section" aria-labelledby="writing-title">
-          <SectionTitle id="writing-title" title={c.writing} note={c.writingNote} />
-          <div className="writing-index">{posts.map(post => <Link key={post.href} href={post.href} className="writing-entry"><span className="journal-meta">{post.date[lang]}<span>{post.postLang.toUpperCase()}</span></span><div><h3 {...titleTransition(post.slug)}>{post[lang].title}</h3><p>{post[lang].sub}</p></div><span aria-hidden><Arrow /></span></Link>)}</div>
-          <Link className="journal-more" href="/blog">{c.allWriting} <span aria-hidden><Arrow dir="right" /></span></Link>
-        </section>
-
-        <section id="about" className="journal-section" aria-labelledby="about-title">
-          <SectionTitle id="about-title" title={c.about} note={c.aboutNote} />
-          <div className="personal-story"><p>{c.aboutBody}</p><p>{ui[lang].aboutP2}</p></div>
-          <div className="journal-photos">
-            <Link href="/photos"><figure><div><Image src="/photos/paris/7-eiffel.jpg" alt={lang === "en" ? "The Eiffel Tower from the Seine" : "La tour Eiffel depuis la Seine"} fill quality={90} sizes="(max-width: 760px) calc(100vw - 40px), (max-width: 1336px) 56vw, 680px" /></div><figcaption><span>Paris, France</span><span>2026</span></figcaption></figure></Link>
-            <Link href="/photos"><figure><div><Image src="/photos/pittsburgh/pnc-park.jpg" alt={lang === "en" ? "PNC Park and Pittsburgh’s skyline" : "Le PNC Park et Pittsburgh"} fill quality={90} sizes="(max-width: 760px) calc(100vw - 40px), (max-width: 1336px) 56vw, 680px" /></div><figcaption><span>Pittsburgh, Pennsylvania</span><span>{lang === "en" ? "Home" : "Chez moi"}</span></figcaption></figure></Link>
+        <section id="experience" className="section" aria-labelledby="experience-title">
+          <h2 id="experience-title" className="section-title">{c.experience}</h2>
+          <div className="section-body">
+            <div className="index">
+              {experience.map((item) => (
+                <div key={item.org + item.period} className="reveal">
+                  <Disclosure
+                    heading
+                    className="index-entry"
+                    triggerClassName="index-row index-row--job"
+                    summary={
+                      <>
+                        <span className="index-name">{item.org}<span className="sr-only">, </span><small>{item[lang].role}</small></span>
+                        <span className="index-summary"><span className="sr-only">: </span>{item[lang].highlight}</span>
+                        <span className="index-year">{ranges(item.period, lang).map((range) => <span key={range}><span className="sr-only">, </span>{range}</span>)}</span>
+                      </>
+                    }
+                  >
+                    <ul className="bullets">{item[lang].bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul>
+                    {item.href && <p className="bullets-link links"><a href={item.href} target="_blank" rel="noopener noreferrer">{c.onGitHub} <Arrow /></a></p>}
+                  </Disclosure>
+                </div>
+              ))}
+              <div className="reveal">
+                <Disclosure
+                  heading
+                  className="index-entry"
+                  triggerClassName="index-row index-row--job"
+                  summary={
+                    <>
+                      <span className="index-name">Pitt School of Computing<span className="sr-only">, </span><small>{vr[lang].role}</small></span>
+                      <span className="index-summary"><span className="sr-only">: </span>{vr[lang].highlight}</span>
+                      <span className="index-year"><span className="sr-only">, </span>{vr[lang].period}</span>
+                    </>
+                  }
+                >
+                  <p className="index-note">{vr[lang].body}</p>
+                </Disclosure>
+              </div>
+            </div>
+            <Link className="more" href="/resume">{c.fullResume} <Arrow dir="right" /></Link>
           </div>
-          <Link className="journal-more" href="/photos">{c.photos} <span aria-hidden><Arrow dir="right" /></span></Link>
-          <div className="music-note"><div><span className="journal-meta">{lang === "en" ? "Music" : "Musique"}</span><h3>{c.music}</h3><p>{c.musicBody}</p></div><a href={"https://open.spotify.com/album/"+SPOTIFY_ALBUM_ID} target="_blank" rel="noopener noreferrer">{c.listen} <span aria-hidden><Arrow /></span></a></div>
-          <Disclosure className="album-player" triggerClassName="disclosure-inline" summary={c.player} lazy><iframe title="Vigilance — Spotify" src={"https://open.spotify.com/embed/album/"+SPOTIFY_ALBUM_ID+"?theme=0"} width="100%" height="352" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" /></Disclosure>
-          <Disclosure className="connections-note" triggerClassName="disclosure-inline" summary={c.connections} lazy><p>{ui[lang].connectionsBlurb}</p><ConnectionsGraph lang={lang}/><p className="journal-meta">{c.coursework}</p><ul className="course-list">{courses.map(course => <li key={course.en}>{course[lang]}</li>)}</ul></Disclosure>
         </section>
-        <section className="journal-contact"><h2>{c.contact}</h2><div><p>{c.contactBody}</p><a href="mailto:mcgrailmanny@gmail.com">mcgrailmanny@gmail.com <span aria-hidden><Arrow /></span></a></div></section>
-        <footer className="journal-footer"><p>{c.footer}</p><div><a href="https://github.com/ghosteau">GitHub</a><a href="https://www.linkedin.com/in/manny-mcgrail/">LinkedIn</a><a href="https://huggingface.co/ghosteau">Hugging Face</a><a href="https://emmanuelmcgrail.substack.com">Substack</a><a href="/feed.xml">RSS</a><a href="#top">{c.back} <Arrow dir="up" /></a></div></footer>
+
+        <section className="section" aria-labelledby="coursework-title">
+          <h2 id="coursework-title" className="section-title">{c.coursework}</h2>
+          <div className="section-body"><Courses lang={lang} /></div>
+        </section>
+
+        <section className="section" aria-labelledby="writing-title">
+          <h2 id="writing-title" className="section-title">{c.writing}</h2>
+          <div className="section-body">
+            <div className="index">
+              {posts.map((post) => (
+                <div key={post.href} className="reveal">
+                  <Link href={post.href} className="post-row">
+                    <span><h3 {...titleTransition(post.slug)}>{post[lang].title}</h3><p>{post[lang].sub}</p></span>
+                    <span className="index-year"><span>{post.date[lang]}</span><span>{post.postLang === "fr" ? "Français" : "English"}</span></span>
+                    <Arrow dir="right" />
+                  </Link>
+                </div>
+              ))}
+            </div>
+            <p className="page-end">{c.next}</p>
+            <p className="more-links more-links--tight">
+              <Link className="more" href="/blog">{c.allWriting} <Arrow dir="right" /></Link>
+              <Link className="more" href="/watch">{c.videos} <Arrow dir="right" /></Link>
+            </p>
+          </div>
+        </section>
+
+        <section id="about" className="section" aria-labelledby="about-title">
+          <h2 id="about-title" className="section-title">{c.about}</h2>
+          <div className="section-body about">
+            <p className="about-lead reveal">{c.personal}</p>
+            <div className="about-text reveal"><p>{c.aboutBody}</p><p>{c.interests}</p></div>
+            <Ties lang={lang} />
+            <Link href="/photos" className="photo-row reveal" aria-label={c.photos}>
+              {PHOTOS.map((src, i) => (
+                <figure key={src}>
+                  <div><Image src={src} alt={c.alts[i]} fill quality={90} sizes="(max-width: 760px) 90vw, 420px" /></div>
+                  <figcaption>{c.places[i]}</figcaption>
+                </figure>
+              ))}
+            </Link>
+            <Link className="more" href="/photos">{c.photos} <Arrow dir="right" /></Link>
+            <div className="about-extras">
+              <div className="music">
+                <p>{c.music}</p>
+                <a className="more" href={`https://open.spotify.com/album/${SPOTIFY_ALBUM_ID}`} target="_blank" rel="noopener noreferrer">{c.listen} <Arrow /></a>
+              </div>
+              <Disclosure triggerClassName="disclosure-inline" summary={c.player} lazy>
+                <iframe className="album" title="Vigilance, Spotify" src={`https://open.spotify.com/embed/album/${SPOTIFY_ALBUM_ID}?theme=0`} width="100%" height="352" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" />
+              </Disclosure>
+            </div>
+          </div>
+        </section>
+
+        <section className="section contact" aria-labelledby="contact-title">
+          <h2 id="contact-title" className="section-title">{c.contact}</h2>
+          <div className="section-body">
+            <p>{c.contactBody}</p>
+            <EmailLink address={EMAIL} lang={lang} />
+          </div>
+        </section>
       </div>
+      <SiteFooter lang={lang} />
     </main>
   );
 }

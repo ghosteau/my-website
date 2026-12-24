@@ -11,9 +11,8 @@ import { useId, useState, type ReactNode } from "react";
  * stays in the DOM for layout, but is `inert` while closed so its links
  * can't be tabbed to or read out.
  *
- * `lazy` defers mounting the children until the first open — used for the
- * Spotify iframe and the connections graph, which shouldn't load (or play
- * their entrance animation) while hidden.
+ * `lazy` defers mounting the children until the first open. The Spotify
+ * player uses it, so nothing loads from Spotify unless someone asks for it.
  */
 export function Disclosure({
   summary,
@@ -22,6 +21,7 @@ export function Disclosure({
   triggerClassName = "",
   lazy = false,
   defaultOpen = false,
+  heading = false,
 }: {
   summary: ReactNode;
   children: ReactNode;
@@ -29,6 +29,8 @@ export function Disclosure({
   triggerClassName?: string;
   lazy?: boolean;
   defaultOpen?: boolean;
+  /** Wrap the trigger in an <h3>, for rows that title their own content. */
+  heading?: boolean;
 }) {
   const [open, setOpen] = useState(defaultOpen);
   const [mounted, setMounted] = useState(defaultOpen || !lazy);
@@ -39,18 +41,22 @@ export function Disclosure({
     setOpen((value) => !value);
   };
 
+  const trigger = (
+    <button
+      type="button"
+      className={`disclosure-trigger ${triggerClassName}`}
+      aria-expanded={open}
+      aria-controls={panelId}
+      onClick={toggle}
+    >
+      {summary}
+      <span className="disclosure-icon" aria-hidden />
+    </button>
+  );
+
   return (
     <div className={`disclosure ${className}`} data-open={open}>
-      <button
-        type="button"
-        className={`disclosure-trigger ${triggerClassName}`}
-        aria-expanded={open}
-        aria-controls={panelId}
-        onClick={toggle}
-      >
-        {summary}
-        <span className="disclosure-icon" aria-hidden />
-      </button>
+      {heading ? <h3 className="disclosure-heading">{trigger}</h3> : trigger}
       <div id={panelId} className="disclosure-panel" inert={!open}>
         <div className="disclosure-inner">{mounted && children}</div>
       </div>
