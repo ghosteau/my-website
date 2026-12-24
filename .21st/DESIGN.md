@@ -59,3 +59,6 @@
 - 2026-12-24: a shelf of games was tried in About and taken out again.
 - 2026-12-24: the 404 page is a 4, a ghost and a 4 ("This page ghosted you."),
   in the hero's cubes. The ghost is ghosteau. It loads only on that page.
+- 2026-12-24: the name follows the reader's language: Manny McGrail in English,
+  Emmanuel McGrail in French (`NAME` in content.ts). Never mix them on a page.
+  The link preview exists in both: og.png, and og-fr.png for French essays.

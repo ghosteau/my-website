@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { EssayLayout } from "../essay-layout";
 import { getPost, posts } from "../posts";
+import { NAME } from "../../content";
 import { essays } from "@/content/essays";
 
 type Params = { params: Promise<{ slug: string }> };
@@ -17,8 +18,9 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const post = getPost((await params).slug);
   if (!post) return {};
   const own = post[post.postLang];
+  const images = [post.postLang === "fr" ? "/og-fr.png" : "/og.png"]; // the name differs too
   return {
-    title: `${own.title} — Manny McGrail`,
+    title: `${own.title} — ${NAME[post.postLang]}`,
     description: own.blurb,
     // Page-level `alternates` replaces the root layout's, so the feed is repeated here.
     alternates: {
@@ -31,11 +33,11 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
       description: own.blurb,
       url: post.href,
       publishedTime: post.published,
-      authors: ["Emmanuel McGrail"],
+      authors: [NAME[post.postLang]],
       locale: post.postLang === "fr" ? "fr_FR" : "en_US",
-      images: ["/og.png"],
+      images,
     },
-    twitter: { card: "summary_large_image", title: own.title, description: own.blurb, images: ["/og.png"] },
+    twitter: { card: "summary_large_image", title: own.title, description: own.blurb, images },
   };
 }
 

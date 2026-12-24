@@ -8,12 +8,11 @@ import { SiteFooter } from "../components/footer";
 import { useLang } from "../components/lang";
 import { SiteNav } from "../components/nav";
 import { ToolsMatrix } from "../components/tools-matrix";
-import { experience, projects, ranges } from "../content";
+import { experience, NAME, projects, ranges } from "../content";
 
 const copy = {
   en: {
     source: "Source",
-    title: "Emmanuel McGrail",
     summary:
       "I’m finishing degrees in data science and computer science at the University of Pittsburgh, with a minor in French, and I graduate in spring 2027. So far I’ve spent two summers engineering at BNY, built data tools for Pitt Athletics, and done AI research as an undergraduate. What draws me in most is theory: what models learn, why it works, and the math underneath.",
     download: "Download PDF",
@@ -39,7 +38,6 @@ const copy = {
   },
   fr: {
     source: "Code source",
-    title: "Emmanuel McGrail",
     summary:
       "Je termine des études en science des données et en informatique à l’Université de Pittsburgh, avec une mineure en français, et j’obtiens mon diplôme au printemps 2027. Jusqu’ici, j’ai passé deux étés en ingénierie chez BNY, créé des outils de données pour Pitt Athletics et fait de la recherche en IA au premier cycle. Ce qui m’attire le plus, c’est la théorie : ce que les modèles apprennent, pourquoi ça marche et les maths qu’il y a dessous.",
     download: "Télécharger le PDF",
@@ -90,7 +88,7 @@ export default function Resume() {
       <SiteNav />
       <article className="content-rail page page-enter">
         <header className="page-head">
-          <h1>{c.title}</h1>
+          <h1>{NAME[lang]}</h1>
           <p>{c.summary}</p>
           <div className="hero-actions">
             <a href="/resume.pdf" download className="button button--solid">{c.download} <Arrow dir="down" /></a>

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
+import { NAME } from "../content";
 import { Cube } from "./cube";
 import type { Lang } from "./lang";
 import { VoxelStage, type Shape } from "./voxel-stage";
@@ -43,7 +44,7 @@ const items: Item[] = [
 const copy = {
   en: {
     lead: "builds machine learning tools and studies what models actually understand.",
-    intro: "Call me Manny. I study computer science and data science at the University of Pittsburgh, class of 2027. I’ve spent two summers engineering at BNY, and a friend and I started OpenForge to build open-source tools.",
+    intro: "I study computer science and data science at the University of Pittsburgh, class of 2027. I’ve spent two summers engineering at BNY, and a friend and I started OpenForge to build open-source tools.",
     resume: "Résumé",
     projects: "Projects",
     again: "New world",
@@ -52,7 +53,7 @@ const copy = {
   },
   fr: {
     lead: "crée des outils d’IA et étudie ce que les modèles comprennent vraiment.",
-    intro: "Appelez-moi Manny. J’étudie l’informatique et la science des données à l’Université de Pittsburgh, promotion 2027. J’ai passé deux étés en ingénierie chez BNY et cofondé OpenForge, où l’on crée à deux des outils open source.",
+    intro: "J’étudie l’informatique et la science des données à l’Université de Pittsburgh, promotion 2027. J’ai passé deux étés en ingénierie chez BNY et cofondé OpenForge, où l’on crée à deux des outils open source.",
     resume: "CV",
     projects: "Projets",
     again: "Nouveau monde",
@@ -92,7 +93,7 @@ export function Hero({ lang }: { lang: Lang }) {
   return (
     <section className="hero">
       <div className="hero-copy">
-        <h1>Emmanuel McGrail <span>{c.lead}</span></h1>
+        <h1>{NAME[lang]} <span>{c.lead}</span></h1>
         <p>{c.intro}</p>
         <div className="hero-actions">
           <Link href="/resume" className="button button--solid">{c.resume}</Link>

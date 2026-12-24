@@ -65,7 +65,7 @@ const copy = {
     coursework: "Cours",
     contact: "Contact",
     contactBody: "Recherche, ingénierie ou simple curiosité : écrivez-moi, ça me fera plaisir.",
-    alts: ["Manny à une fenêtre du château de Fontainebleau", "La tour Eiffel depuis la Seine", "Le PNC Park et Pittsburgh"],
+    alts: ["Emmanuel à une fenêtre du château de Fontainebleau", "La tour Eiffel depuis la Seine", "Le PNC Park et Pittsburgh"],
     places: ["Fontainebleau", "Paris", "Pittsburgh"],
   },
 };

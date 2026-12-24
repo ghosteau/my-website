@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     "ENSEA",
     "OpenForge",
   ],
-  authors: [{ name: "Emmanuel McGrail" }],
+  authors: [{ name: "Manny McGrail" }],
   alternates: {
     types: { "application/rss+xml": [{ url: "/feed.xml", title: "Manny McGrail — Notebook" }] },
   },
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
     type: "website",
     url: SITE_URL,
     siteName: "Manny McGrail",
-    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Emmanuel McGrail — Data Science & CS @ Pitt" }],
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Manny McGrail builds machine learning tools and studies what models actually understand." }],
   },
   twitter: {
     card: "summary_large_image",

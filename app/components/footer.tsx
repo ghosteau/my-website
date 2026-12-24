@@ -1,4 +1,4 @@
-import { OPENFORGE } from "../content";
+import { NAME, OPENFORGE } from "../content";
 import type { Lang } from "./lang";
 
 const links = [
@@ -13,7 +13,7 @@ const links = [
 export function SiteFooter({ lang }: { lang: Lang }) {
   return (
     <footer className="site-footer">
-      <p>Emmanuel McGrail, Pittsburgh</p>
+      <p>{NAME[lang]}, Pittsburgh</p>
       <nav aria-label={lang === "en" ? "Elsewhere" : "Ailleurs"}>
         {links.map(([label, href]) => <a key={href} href={href}>{label}</a>)}
       </nav>

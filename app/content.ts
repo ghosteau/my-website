@@ -138,6 +138,9 @@ export function ranges(period: string, lang: Lang): string[] {
 }
 
 /* ── projects ── */
+/** English speakers say Manny, French speakers say Emmanuel. */
+export const NAME: Record<Lang, string> = { en: "Manny McGrail", fr: "Emmanuel McGrail" };
+
 export const OPENFORGE = "https://github.com/OpenForge-Foundation";
 
 type Text = { en: string; fr: string };
