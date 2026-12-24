@@ -49,8 +49,8 @@
 - 2026-12-24: formulas are set in display style, so fractions and sums stay full
   size. Accents (a hat, a bar) use no `accent` attribute: it drops them onto the
   letter. Exponents get no space around their operators.
-- 2026-12-24: classes that haven't started carry their term ("spring 2027").
-  Never publish instructors, rooms, times or class numbers.
+- 2026-12-24: classes carry no dates; dating only some of them looked
+  inconsistent. "At ENSEA" stays, since it is a place. Never publish instructors, rooms, times or class numbers.
 - 2026-12-24: the cryptography board runs a real cipher (XTEA) in ECB and CTR
   mode on one picture.
 - 2026-12-24: "Email me" buttons are gone. The address in Contact copies itself

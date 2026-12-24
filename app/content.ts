@@ -224,31 +224,29 @@ export const projects: Project[] = [
   },
 ];
 
-/* ── coursework ── each class has a drawing in course-drawings.ts. The
-   note "at" marks the ones taken at ENSEA in Cergy; the rest are at Pitt. The
-   note "next" marks classes that start in January 2027: take it off once they
-   are done. */
-export const courses: Record<CourseId, { en: string; fr: string; note?: "at" | "next" }> = {
+/* ── coursework ── each class has a drawing in course-drawings.ts. `ensea`
+   marks the ones taken in Cergy; the rest are at Pitt. No dates on any. */
+export const courses: Record<CourseId, { en: string; fr: string; ensea?: boolean }> = {
   "deep-learning": { en: "Deep Learning", fr: "Apprentissage profond" },
   "computer-vision": { en: "Computer Vision", fr: "Vision par ordinateur" },
-  "big-data": { en: "AI & Big Data", fr: "IA et mégadonnées", note: "at" },
+  "big-data": { en: "AI & Big Data", fr: "IA et mégadonnées", ensea: true },
   "linear-algebra": { en: "Linear Algebra", fr: "Algèbre linéaire" },
   "differential-equations": { en: "Differential Equations", fr: "Équations différentielles" },
   optimization: { en: "Optimization", fr: "Optimisation" },
   probability: { en: "Probability", fr: "Probabilités" },
   statistics: { en: "Statistics", fr: "Statistiques" },
-  signals: { en: "Signals & Systems", fr: "Signaux et systèmes", note: "at" },
+  signals: { en: "Signals & Systems", fr: "Signaux et systèmes", ensea: true },
   physics: { en: "Physics", fr: "Physique" },
   algorithms: { en: "Algorithms & Data Structures", fr: "Algorithmes et structures de données" },
   "formal-methods": { en: "Formal Methods", fr: "Méthodes formelles" },
   "systems-software": { en: "Systems Software", fr: "Programmation système" },
   "computer-organization": { en: "Computer Organization & Assembly", fr: "Architecture des ordinateurs et assembleur" },
-  "operating-systems": { en: "Operating Systems", fr: "Systèmes d’exploitation", note: "at" },
-  microprocessors: { en: "Microprocessors", fr: "Microprocesseurs", note: "at" },
-  cryptography: { en: "Cryptography & Network Security", fr: "Cryptographie et sécurité des réseaux", note: "next" },
-  "mathematical-statistics": { en: "Mathematical Statistics", fr: "Statistique mathématique", note: "next" },
-  "data-science": { en: "Data Science", fr: "Science des données", note: "next" },
-  "team-project": { en: "Team Project Design", fr: "Projet en équipe", note: "next" },
+  "operating-systems": { en: "Operating Systems", fr: "Systèmes d’exploitation", ensea: true },
+  microprocessors: { en: "Microprocessors", fr: "Microprocesseurs", ensea: true },
+  cryptography: { en: "Cryptography & Network Security", fr: "Cryptographie et sécurité des réseaux" },
+  "mathematical-statistics": { en: "Mathematical Statistics", fr: "Statistique mathématique" },
+  "data-science": { en: "Data Science", fr: "Science des données" },
+  "team-project": { en: "Team Project Design", fr: "Projet en équipe" },
 };
 
 export const courseGroups: { accent: string; en: string; fr: string; courses: CourseId[] }[] = [

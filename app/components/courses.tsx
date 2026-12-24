@@ -115,8 +115,8 @@ const captions: Record<CourseId, { line: ReactNode; en: string; fr: string }> = 
 };
 
 const copy = {
-  en: { again: "Play again", at: "at ENSEA", next: "spring 2027" },
-  fr: { again: "Rejouer", at: "à l’ENSEA", next: "printemps 2027" },
+  en: { again: "Play again", at: "at ENSEA" },
+  fr: { again: "Rejouer", at: "à l’ENSEA" },
 };
 
 export function Courses({ lang }: { lang: Lang }) {
@@ -154,7 +154,7 @@ export function Courses({ lang }: { lang: Lang }) {
                     >
                       <Cube />
                       <span>{course[lang]}</span>
-                      {course.note && <small>{c[course.note]}</small>}
+                      {course.ensea && <small>{c.at}</small>}
                     </button>
                   </li>
                 );
