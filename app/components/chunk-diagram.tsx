@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 import type { Lang } from "./lang";
 
 /* A schematic of STEVE's output volume, not a sample of generated terrain.
@@ -22,6 +22,7 @@ const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
 export function ChunkDiagram({ lang }: { lang: Lang }) {
   const ref = useRef<SVGSVGElement>(null);
   const frame = useRef(0);
+  const id = useId(); // the diagram can be on the page twice (row and preview)
   const [h, setH] = useState(0);
 
   const build = useCallback(() => {
@@ -73,18 +74,18 @@ export function ChunkDiagram({ lang }: { lang: Lang }) {
         ref={ref}
         viewBox="0 0 420 390"
         role="img"
-        aria-labelledby="chunk-title chunk-desc"
+        aria-labelledby={`${id}-title ${id}-desc`}
       >
-        <title id="chunk-title">{lang === "en" ? "STEVE output chunk dimensions" : "Dimensions du chunk produit par STEVE"}</title>
-        <desc id="chunk-desc">{lang === "en" ? "An isometric schematic of a 16 by 384 by 16 voxel chunk. Not to scale." : "Un schéma isométrique d’un chunk de 16 par 384 par 16 voxels. Non à l’échelle."}</desc>
+        <title id={`${id}-title`}>{lang === "en" ? "STEVE output chunk dimensions" : "Dimensions du chunk produit par STEVE"}</title>
+        <desc id={`${id}-desc`}>{lang === "en" ? "An isometric schematic of a 16 by 384 by 16 voxel chunk. Not to scale." : "Un schéma isométrique d’un chunk de 16 par 384 par 16 voxels. Non à l’échelle."}</desc>
 
         {/* footprint — visible before the build starts, hidden behind the faces after */}
         <path d="M118 289 210 336 303 289 210 242Z" fill="none" stroke="var(--chunk-line)" strokeWidth="1" strokeDasharray="3 4" opacity=".45" />
 
         <g stroke="var(--chunk-line)" strokeWidth="1.2" strokeLinejoin="round">
-          <path d={`M118 ${289 - h} 210 ${336 - h} 210 336 118 289Z`} fill="#8ed9d6" />
-          <path d={`M210 ${336 - h} 303 ${289 - h} 303 289 210 336Z`} fill="#b4eae7" />
-          <path d={`M118 ${289 - h} 210 ${242 - h} 303 ${289 - h} 210 ${336 - h}Z`} fill="#d2f6f4" />
+          <path d={`M118 ${289 - h} 210 ${336 - h} 210 336 118 289Z`} fill="var(--chunk-left)" />
+          <path d={`M210 ${336 - h} 303 ${289 - h} 303 289 210 336Z`} fill="var(--chunk-right)" />
+          <path d={`M118 ${289 - h} 210 ${242 - h} 303 ${289 - h} 210 ${336 - h}Z`} fill="var(--chunk-top)" />
 
           <g opacity=".44" fill="none">
             {/* layer bands on both side faces, appearing as each layer lands */}
@@ -112,7 +113,7 @@ export function ChunkDiagram({ lang }: { lang: Lang }) {
           <text x="272" y="348">16</text>
         </g>
       </svg>
-      <figcaption>{lang === "en" ? "OUTPUT VOLUME / SCHEMATIC, NOT TO SCALE" : "VOLUME DE SORTIE / SCHÉMA NON À L’ÉCHELLE"}</figcaption>
+      <figcaption>{lang === "en" ? "Output volume. Schematic, not to scale." : "Volume de sortie. Schéma, non à l’échelle."}</figcaption>
     </figure>
   );
 }

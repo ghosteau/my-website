@@ -1,70 +1,60 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useSyncExternalStore } from "react";
+import { LANG_KEY as KEY } from "./theme-script";
+import { crossfade } from "./transitions";
 
 export type Lang = "en" | "fr";
 
-const KEY = "manny-lang";
 const EVT = "manny-lang-change";
 
-/** Language state shared across pages via localStorage + a window event. */
+function stored(): Lang {
+  try {
+    return localStorage.getItem(KEY) === "fr" ? "fr" : "en";
+  } catch {
+    return "en";
+  }
+}
+
+function subscribe(onChange: () => void) {
+  window.addEventListener(EVT, onChange);
+  window.addEventListener("storage", onChange);
+  return () => {
+    window.removeEventListener(EVT, onChange);
+    window.removeEventListener("storage", onChange);
+  };
+}
+
+/** Language state shared across pages via localStorage + a window event.
+ *  Hydration starts from "en", which is what the server sent; every page
+ *  opened after that renders in the reader's language the first time. */
 export function useLang(): [Lang, (l: Lang) => void, () => void] {
-  // Always start at "en" — the same value the server renders. Reading
-  // localStorage during render (or in a lazy initializer) would make the
-  // first client paint disagree with the server HTML and break hydration.
-  const [lang, setLangState] = useState<Lang>("en");
+  const lang = useSyncExternalStore(subscribe, stored, () => "en" as const);
 
   useEffect(() => {
-    const read = () => {
-      const next = (localStorage.getItem(KEY) as Lang) || "en";
-      setLangState(next === "fr" ? "fr" : "en");
-      document.documentElement.lang = next === "fr" ? "fr" : "en";
-    };
-    // Adopt the stored language after mount, once hydration has settled.
-    read();
-    window.addEventListener(EVT, read);
-    window.addEventListener("storage", read);
-    return () => {
-      window.removeEventListener(EVT, read);
-      window.removeEventListener("storage", read);
-    };
-  }, []);
+    const root = document.documentElement;
+    root.lang = lang;
+    // The page is in the right language now, so show it (theme-script.ts).
+    if (lang === stored()) delete root.dataset.hold;
+  }, [lang]);
 
   const setLang = useCallback((l: Lang) => {
-    localStorage.setItem(KEY, l);
-    document.documentElement.lang = l;
-    setLangState(l);
+    try { localStorage.setItem(KEY, l); } catch {}
     window.dispatchEvent(new Event(EVT));
   }, []);
 
-  const toggle = useCallback(() => {
-    const next: Lang = (localStorage.getItem(KEY) as Lang) === "fr" ? "en" : "fr";
-    setLang(next);
-  }, [setLang]);
+  const toggle = useCallback(() => crossfade(() => setLang(stored() === "fr" ? "en" : "fr")), [setLang]);
 
   return [lang, setLang, toggle];
 }
 
 /** Small EN / FR control. Language is adopted after hydration to keep SSR stable. */
-export function LangToggle({
-  lang,
-  toggle,
-  className = "",
-}: {
-  lang: Lang;
-  toggle: () => void;
-  className?: string;
-}) {
+export function LangToggle({ lang, toggle }: { lang: Lang; toggle: () => void }) {
+  const label = lang === "en" ? "Passer au français" : "Switch to English";
   return (
-    <button
-      onClick={toggle}
-      aria-label={lang === "en" ? "Passer au français" : "Switch to English"}
-      title={lang === "en" ? "Passer au français" : "Switch to English"}
-      className={`group relative flex items-center gap-1 rounded-full border border-turq-400/20 bg-turq-400/[0.04] px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.13em] transition-all duration-200 hover:border-turq-300/55 hover:bg-turq-400/[0.09] ${className}`}
-    >
-      <span className={lang === "en" ? "text-teal-800" : "text-ink/65"}>EN</span>
-      <span className="text-ink/15">/</span>
-      <span className={lang === "fr" ? "text-teal-800" : "text-ink/65"}>FR</span>
+    <button type="button" className="lang-toggle" onClick={toggle} aria-label={label} title={label}>
+      <span data-on={lang === "en"}>EN</span>
+      <span data-on={lang === "fr"}>FR</span>
     </button>
   );
 }

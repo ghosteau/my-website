@@ -1,13 +1,14 @@
 "use client";
 
-import { useEffect, useSyncExternalStore } from "react";
+import { useSyncExternalStore } from "react";
 import type { Lang } from "./lang";
 import { THEME_KEY as KEY } from "./theme-script";
+import { crossfade } from "./transitions";
 
 export type Theme = "light" | "dark";
 
 function current(): Theme {
-  return document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+  return document.documentElement.dataset.theme === "light" ? "light" : "dark";
 }
 
 function apply(theme: Theme) {
@@ -27,21 +28,9 @@ export function ThemeToggle({ lang }: { lang: Lang }) {
   // toggle on the page (and the head script) stays the single source.
   const theme = useSyncExternalStore(subscribe, current, () => null);
 
-  useEffect(() => {
-    // With no stored choice, keep following the device setting live.
-    const media = matchMedia("(prefers-color-scheme: dark)");
-    const follow = (event: MediaQueryListEvent) => {
-      let stored: string | null = null;
-      try { stored = localStorage.getItem(KEY); } catch {}
-      if (!stored) apply(event.matches ? "dark" : "light");
-    };
-    media.addEventListener("change", follow);
-    return () => media.removeEventListener("change", follow);
-  }, []);
-
   const toggle = () => {
     const next: Theme = current() === "dark" ? "light" : "dark";
-    apply(next);
+    crossfade(() => apply(next));
     try { localStorage.setItem(KEY, next); } catch {}
   };
 

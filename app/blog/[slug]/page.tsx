@@ -33,7 +33,9 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
       publishedTime: post.published,
       authors: ["Emmanuel McGrail"],
       locale: post.postLang === "fr" ? "fr_FR" : "en_US",
+      images: ["/og.png"],
     },
+    twitter: { card: "summary_large_image", title: own.title, description: own.blurb, images: ["/og.png"] },
   };
 }
 

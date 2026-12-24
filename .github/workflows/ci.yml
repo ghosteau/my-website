@@ -6,6 +6,10 @@ on:
   pull_request:
     branches: [main]
 
+# The build only reads the code, so its token can do nothing else.
+permissions:
+  contents: read
+
 jobs:
   build:
     name: Lint & Build

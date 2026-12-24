@@ -45,7 +45,7 @@ ${post.tags.map((tag) => `      <category>${escape(tag)}</category>`).join("\n")
     <title>Manny McGrail — Notebook</title>
     <link>${SITE}/blog</link>
     <atom:link href="${SITE}/feed.xml" rel="self" type="application/rss+xml" />
-    <description>Essays on AI, engineering, and ideas worth returning to, in English and French.</description>
+    <description>Essays on AI, engineering, and ideas I keep coming back to, in English and French.</description>
     <language>en</language>
     <lastBuildDate>${rfc822(latest)}</lastBuildDate>
 ${items}
