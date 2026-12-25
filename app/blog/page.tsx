@@ -17,7 +17,7 @@ export default function Blog() {
       <section className="content-rail page page-enter">
         <header className="page-head">
           <h1>{fr ? "Écrits" : "Writing"}</h1>
-          <p>{fr ? "L’IA, l’ingénierie et les idées auxquelles je reviens toujours. Parfois en français, parfois en anglais." : "AI, engineering, and ideas I keep coming back to. Some in English, some in French."}</p>
+          <p>{fr ? "Des essais sur l’IA et l’ingénierie, certains en français, d’autres en anglais." : "Essays on AI and engineering, some in English and some in French."}</p>
         </header>
         <div className="index">
           {posts.map((post) => (

@@ -10,13 +10,13 @@ import { SiteNav } from "../components/nav";
 const copy = {
   en: {
     title: "Photos",
-    intro: "Places I’ve lived, places I keep going back to, and trips that stayed with me.",
+    intro: "Photos from places I’ve lived and trips I’ve taken.",
     more: "More photos on the way.",
     choose: "Choose a place",
   },
   fr: {
     title: "Photos",
-    intro: "Les endroits où j’ai vécu, ceux où je retourne sans cesse et les voyages qui m’ont marqué.",
+    intro: "Des photos des endroits où j’ai vécu et de mes voyages.",
     more: "D’autres photos arrivent bientôt.",
     choose: "Choisir un lieu",
   },
@@ -50,13 +50,13 @@ const moments: Moment[] = [
       caption: "Paris & Île-de-France",
       date: "January to May 2026",
       blurb:
-        "For five months, this was just everyday life. Cergy was home base, with the RER to ENSEA, long walks in Paris after class, bad directions, better conversations, and a growing list of places I wanted to understand, not just photograph.",
+        "I lived in Cergy for five months while studying at ENSEA, and spent a lot of my time after class walking around Paris.",
     },
     fr: {
       caption: "Paris & Île-de-France",
       date: "De janvier à mai 2026",
       blurb:
-        "Pendant cinq mois, c’était tout simplement mon quotidien. Cergy était mon point de chute, avec le RER vers l’ENSEA, les longues marches dans Paris après les cours, quelques mauvais virages, de belles conversations et une liste toujours plus longue d’endroits à comprendre, et pas seulement à photographier.",
+        "J’ai habité cinq mois à Cergy pendant mes études à l’ENSEA, et j’ai passé beaucoup de temps à me promener dans Paris après les cours.",
     },
     tags: [
       { key: "france", en: "France", fr: "France" },
@@ -82,13 +82,13 @@ const moments: Moment[] = [
       caption: "Grand Tour du Sud",
       date: "Spring 2026",
       blurb:
-        "From Bonaparte’s landing marker in Saint-Raphaël to the heights of the Calanques, the Palais des Papes in Avignon, and the coast around Villefranche-sur-Mer and Nice. History was everywhere, and so was that light, which is probably why I came home with far too many photos.",
+        "Bonaparte’s landing marker in Saint-Raphaël, the Calanques, the Palais des Papes in Avignon, and the coast around Villefranche-sur-Mer and Nice. I came home with far too many photos.",
     },
     fr: {
       caption: "Grand Tour du Sud",
       date: "Printemps 2026",
       blurb:
-        "Du monument du débarquement de Bonaparte à Saint-Raphaël aux hauteurs des Calanques, en passant par le palais des Papes d’Avignon et la côte autour de Villefranche-sur-Mer et de Nice. L’histoire était partout, et cette lumière aussi. C’est sans doute pour ça que je suis rentré avec beaucoup trop de photos.",
+        "Le monument du débarquement de Bonaparte à Saint-Raphaël, les Calanques, le palais des Papes à Avignon et la côte autour de Villefranche-sur-Mer et de Nice. Je suis rentré avec beaucoup trop de photos.",
     },
     tags: [
       { key: "france", en: "France", fr: "France" },
@@ -112,13 +112,13 @@ const moments: Moment[] = [
       caption: "Stockholm, Sweden",
       date: "March 2026",
       blurb:
-        "A quick trip in March, and maybe that’s why I remember it so clearly: the Nordiska museet, the Royal Palace, the Riksdag, Karl XII above Kungsträdgården, and Riddarholmen glowing across broken ice at night.",
+        "A quick trip in March to see the Nordiska museet, the Royal Palace, the Riksdag, the statue of Karl XII in Kungsträdgården, and Riddarholmen across the ice at night.",
     },
     fr: {
       caption: "Stockholm, Suède",
       date: "Mars 2026",
       blurb:
-        "Un petit voyage en mars, et c’est peut-être pour ça que j’en garde un souvenir aussi net : le Nordiska museet, le palais royal, le Riksdag, Charles XII au-dessus de Kungsträdgården et Riddarholmen qui brille la nuit sur la glace brisée.",
+        "Un petit voyage en mars pour voir le Nordiska museet, le palais royal, le Riksdag, la statue de Charles XII à Kungsträdgården et Riddarholmen, la nuit, de l’autre côté de la glace.",
     },
     tags: [
       { key: "sweden", en: "Sweden", fr: "Suède" },
@@ -139,12 +139,12 @@ const moments: Moment[] = [
     en: {
       caption: "Québec City",
       date: "May 27, 2026",
-      blurb: "I went in curious about the Parliament and came out thinking about language, memory, and the way Québec tells its own story. You can feel it all over the city: the political history, French in public life, and a culture that’s entirely its own.",
+      blurb: "I visited the Parliament to learn more about Québec’s political history. French is everywhere in public life, and Québec has a culture that’s entirely its own.",
     },
     fr: {
       caption: "Ville de Québec",
       date: "Le 27 mai 2026",
-      blurb: "Je suis entré au Parlement par curiosité et j’en suis ressorti en pensant à la langue, à la mémoire et à la façon dont le Québec raconte sa propre histoire. Ça se sent partout dans la ville : l’histoire politique, le français dans la vie publique et une culture qui n’appartient qu’à elle.",
+      blurb: "J’ai visité le Parlement pour mieux connaître l’histoire politique du Québec. Le français est partout dans la vie publique, et le Québec a une culture bien à lui.",
     },
     tags: [
       { key: "quebec", en: "Québec", fr: "Québec" },
@@ -165,12 +165,12 @@ const moments: Moment[] = [
     en: {
       caption: "Stowe, Vermont",
       date: "January 2025",
-      blurb: "A bluebird day on Mount Mansfield, and a cold one: ice on the rails, fresh tracks, and the American flag holding its ground above the clouds. Skiing is one of the few things that completely clears my head. There’s only the mountain and the next turn.",
+      blurb: "A cold, clear day on Mount Mansfield, with ice on the rails and an American flag at the summit. Skiing is one of the few things that completely clears my head.",
     },
     fr: {
       caption: "Stowe, Vermont",
       date: "Janvier 2025",
-      blurb: "Grand ciel bleu et froid mordant sur le mont Mansfield : du givre sur les rampes, des traces fraîches et le drapeau américain bien droit au-dessus des nuages. Le ski est une des rares choses qui me vident complètement la tête. Il ne reste que la montagne et le prochain virage.",
+      blurb: "Une journée froide et ensoleillée sur le mont Mansfield, avec du givre sur les rampes et un drapeau américain au sommet. Le ski est une des rares choses qui me vident complètement la tête.",
     },
     tags: [
       { key: "usa", en: "United States", fr: "États-Unis" },
@@ -186,13 +186,13 @@ const moments: Moment[] = [
       caption: "Washington, D.C.",
       date: "November 17, 2025",
       blurb:
-        "The memorial to Rochambeau, the French general who helped America win its independence, and the U.S. Capitol. A good stop for someone with ties on both sides of the Atlantic. And yes, I’m repping Pitt.",
+        "The memorial to Rochambeau, the French general who helped America win its independence, and the U.S. Capitol. And yes, I’m repping Pitt.",
     },
     fr: {
       caption: "Washington, D.C.",
       date: "Le 17 novembre 2025",
       blurb:
-        "Le monument à Rochambeau, le général français qui a aidé les États-Unis à gagner leur indépendance, et le Capitole. Un bel arrêt quand on a des attaches des deux côtés de l’Atlantique. Et oui, je porte les couleurs de Pitt.",
+        "Le monument à Rochambeau, le général français qui a aidé les États-Unis à gagner leur indépendance, et le Capitole. Et oui, je porte les couleurs de Pitt.",
     },
     tags: [
       { key: "usa", en: "United States", fr: "États-Unis" },

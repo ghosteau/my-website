@@ -62,3 +62,6 @@
 - 2026-12-24: the name follows the reader's language: Manny McGrail in English,
   Emmanuel McGrail in French (`NAME` in content.ts). Never mix them on a page.
   The link preview exists in both: og.png, and og-fr.png for French essays.
+- 2026-12-24: say what a thing is and stop. No "drawn live", no punchline after
+  the fact, no "not just X", no tools with feelings, no question answered in the
+  next line. Class captions name the method (Buffon's needle, ECB and CTR).
