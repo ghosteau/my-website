@@ -10,10 +10,10 @@ import { youtubeChannel } from "../content";
 const copy = {
   en: {
     title: "Watch",
-    intro: "Video essays and tutorials. The essays pick up the same questions as my writing, except here I get to show you. The tutorials walk through things I’ve built, code included.",
+    intro: "This is where my video essays and tutorials will go. The essays will cover the same topics as my writing, and the tutorials will go through projects I’ve built, with the code.",
     formats: [
-      { name: "Video essays", body: "Longer pieces on AI, technology, history, and whatever else won’t leave me alone." },
-      { name: "Tutorials", body: "Building things step by step: models, data tools, the math behind them, and why I made each choice." },
+      { name: "Video essays", body: "Longer videos on AI, technology, and history." },
+      { name: "Tutorials", body: "How to build models and data tools step by step, with the math behind them." },
     ],
     status: "Coming soon",
     statusBody: "Nothing’s up yet. I’ll announce the first video here and on the writing page.",
@@ -21,10 +21,10 @@ const copy = {
   },
   fr: {
     title: "Vidéos",
-    intro: "Des essais vidéo et des tutoriels. Les essais reprennent les questions de mes textes, sauf qu’ici, je peux vous montrer. Les tutoriels refont pas à pas ce que j’ai créé, code compris.",
+    intro: "C’est ici que je mettrai mes essais vidéo et mes tutoriels. Les essais aborderont les mêmes sujets que mes textes, et les tutoriels présenteront des projets que j’ai créés, avec le code.",
     formats: [
-      { name: "Essais vidéo", body: "Des formats plus longs sur l’IA, la technologie, l’histoire et tout ce qui me trotte dans la tête." },
-      { name: "Tutoriels", body: "Des projets montés étape par étape : des modèles, des outils de données, les maths derrière, et le pourquoi de chaque choix." },
+      { name: "Essais vidéo", body: "Des vidéos plus longues sur l’IA, la technologie et l’histoire." },
+      { name: "Tutoriels", body: "Comment créer des modèles et des outils de données étape par étape, avec les maths derrière." },
     ],
     status: "Bientôt",
     statusBody: "Rien en ligne pour l’instant. J’annoncerai la première vidéo ici et sur la page des écrits.",

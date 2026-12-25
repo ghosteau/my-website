@@ -19,18 +19,18 @@ export const experience: {
       role: "Co-founder",
       highlight: "An open-source organization I started with a friend. Our first two projects are probforge and physicsforge.",
       bullets: [
-        "Started it to give the open-source tools we build a home of their own.",
-        "Moved in probforge, our GPU probability library, which used to be called fastdist.",
-        "Building physicsforge next: the laws of physics in C++, callable from Python.",
+        "Started it so our open-source projects would all be in one place.",
+        "Moved probforge, our GPU probability library, into it. It used to be called fastdist.",
+        "Working on physicsforge now, a C++ physics library you can use from Python.",
       ],
     },
     fr: {
       role: "Cofondateur",
       highlight: "Une organisation open source, lancée à deux. Nos premiers projets : probforge et physicsforge.",
       bullets: [
-        "Nous l’avons lancée pour que nos outils open source aient un toit bien à eux.",
-        "Premier arrivé : probforge, notre bibliothèque de probabilités sur GPU, anciennement fastdist.",
-        "Prochain chantier : physicsforge, les lois de la physique en C++, accessibles depuis Python.",
+        "Nous l’avons lancée pour regrouper nos projets open source au même endroit.",
+        "Nous y avons transféré probforge, notre bibliothèque de probabilités sur GPU, anciennement fastdist.",
+        "Nous travaillons maintenant sur physicsforge, une bibliothèque de physique en C++ utilisable depuis Python.",
       ],
     },
   },
@@ -39,18 +39,18 @@ export const experience: {
     org: "Pitt School of Computing",
     en: {
       role: "Undergraduate Researcher, Computer Vision",
-      highlight: "Can a model like CLIP recognize a record label from its album covers? I’m finding out, with 8,783 albums from 24 labels.",
+      highlight: "Testing whether models like CLIP can recognize a record label from its album covers, using 8,783 albums from 24 labels.",
       bullets: [
-        "Asking whether vision-language models such as OpenAI’s CLIP really pick up on a label’s visual identity, or just on the genre, the decade, or the one designer a label kept hiring.",
+        "Testing whether vision-language models such as OpenAI’s CLIP pick up on a label’s visual identity, or only on things like the genre, the decade, or a label’s regular designer.",
         "Built the dataset from open sources: 8,783 albums from 24 labels on MusicBrainz, with covers from the Cover Art Archive and descriptions from Wikipedia.",
         "Comparing CLIP and generative models like Qwen2.5-VL against shuffled-label baselines, with label names masked in every text so a model can’t just read the answer.",
       ],
     },
     fr: {
       role: "Étudiant-chercheur, vision par ordinateur",
-      highlight: "Un modèle comme CLIP peut-il reconnaître un label à ses pochettes d’album ? Je le teste sur 8 783 albums de 24 labels.",
+      highlight: "Je teste si des modèles comme CLIP peuvent reconnaître un label à ses pochettes d’album, à partir de 8 783 albums de 24 labels.",
       bullets: [
-        "Des modèles vision-langage comme CLIP, d’OpenAI, saisissent-ils vraiment l’identité visuelle d’un label, ou seulement le genre, la décennie ou le graphiste attitré de la maison ?",
+        "Je cherche à savoir si des modèles vision-langage comme CLIP, d’OpenAI, saisissent l’identité visuelle d’un label, ou seulement le genre, la décennie ou le graphiste habituel du label.",
         "J’ai monté le jeu de données à partir de sources ouvertes : 8 783 albums de 24 labels répertoriés sur MusicBrainz, avec les pochettes du Cover Art Archive et des descriptions tirées de Wikipédia.",
         "Je compare CLIP et des modèles génératifs comme Qwen2.5-VL à des références où les labels sont mélangés au hasard. Les noms de labels sont masqués dans tous les textes, pour qu’un modèle ne puisse pas simplement lire la réponse.",
       ],
@@ -61,7 +61,7 @@ export const experience: {
     org: "Bank of New York (BNY)",
     en: {
       role: "Engineering Intern",
-      highlight: "Two summers: $1.7M saved, reconciliation running 8x faster, and a team of interns to lead on an SLA monitoring dashboard.",
+      highlight: "Led a team of interns building an SLA monitoring dashboard, and made reconciliation 8x faster, saving $1.7M.",
       bullets: [
         "Led a team of interns who designed and built an SLA monitoring dashboard for thousands of daily file deliveries, with a configurable rules engine and an API behind it. I was picked to lead because I knew the system and had already worked on the team.",
         "Wrote a reprocessing algorithm with Spring and Kafka that automatically recovers failed messages in the enrichment pipeline, which made the system more reliable.",
@@ -71,7 +71,7 @@ export const experience: {
     },
     fr: {
       role: "Stagiaire en ingénierie",
-      highlight: "Deux étés : 1,7 M$ d’économies, un rapprochement de données 8 fois plus rapide et une équipe de stagiaires à diriger pour créer un tableau de bord de suivi des SLA.",
+      highlight: "J’ai dirigé une équipe de stagiaires sur un tableau de bord de suivi des SLA et rendu le rapprochement de données 8 fois plus rapide, pour 1,7 M$ d’économies.",
       bullets: [
         "J’ai dirigé une équipe de stagiaires qui a conçu et créé un tableau de bord de suivi des niveaux de service (SLA) pour des milliers de livraisons de fichiers par jour, avec un moteur de règles configurable et une API derrière. On m’a confié l’équipe parce que je connaissais bien le système et que j’y avais déjà travaillé.",
         "J’ai écrit, avec Spring et Kafka, un algorithme qui retraite automatiquement les messages en échec du pipeline d’enrichissement. Le système y a gagné en fiabilité.",
@@ -98,7 +98,7 @@ export const experience: {
       bullets: [
         "J’ai créé le pipeline de données de l’équipe de plongeon sur AWS Lambda. Il traite et note les performances de milliers de plongeurs, pour suivre la progression des athlètes de Pitt.",
         "J’ai ajouté des indicateurs par poste aux pipelines de recrutement du football américain et créé, avec les équipes métier, des tableaux de bord Power BI pour les donateurs.",
-        "J’ai développé et déployé un outil texte-vers-SQL propulsé par un LLM : même sans connaître le SQL, on peut accéder aux données.",
+        "J’ai développé et déployé un outil texte-vers-SQL basé sur un LLM, pour que les gens qui n’écrivent pas de SQL puissent accéder aux données.",
       ],
     },
   },
@@ -184,8 +184,8 @@ export const projects: Project[] = [
     },
     tech: "Python · FastAPI · React · TypeScript · Three.js · UMAP",
     href: "https://github.com/ghosteau/embeddings-visualizer",
-    en: "A web app for looking inside transformer models. Pick GPT-2, BERT, RoBERTa, or a Hugging Face model of your own, and it lays out up to 6,000 tokens in 3D with UMAP. You can search for a token, find its nearest neighbors, compare pairs, and export it all as JSON. FastAPI and a cache do the work in back; React and Three.js draw it in front.",
-    fr: "Une application web pour regarder à l’intérieur des Transformers. Choisissez GPT-2, BERT, RoBERTa ou un autre modèle de Hugging Face, et jusqu’à 6 000 tokens se placent en 3D grâce à UMAP. Vous pouvez chercher un token, trouver ses plus proches voisins, comparer des paires et tout exporter en JSON. FastAPI et un cache travaillent côté serveur ; React et Three.js dessinent côté client.",
+    en: "A web app for looking inside transformer models. Pick GPT-2, BERT, RoBERTa, or a Hugging Face model of your own, and it lays out up to 6,000 tokens in 3D with UMAP. You can search for a token, find its nearest neighbors, compare pairs, and export it all as JSON. The backend is FastAPI with a cache, and the frontend is React and Three.js.",
+    fr: "Une application web pour regarder à l’intérieur des Transformers. Choisissez GPT-2, BERT, RoBERTa ou un autre modèle de Hugging Face, et jusqu’à 6 000 tokens se placent en 3D grâce à UMAP. Vous pouvez chercher un token, trouver ses plus proches voisins, comparer des paires et tout exporter en JSON. Le serveur utilise FastAPI avec un cache, et l’interface est en React et Three.js.",
   },
   {
     name: "probforge",
@@ -196,34 +196,34 @@ export const projects: Project[] = [
     tech: "C++ · CUDA · PyBind11 · Python",
     href: "https://github.com/OpenForge-Foundation/probforge",
     dates: { en: "Dec 2025 – Present", fr: "Déc. 2025 – aujourd’hui" },
-    en: "A probability and statistics library written in C++ and CUDA, with a Python API on top. It covers twelve distributions so far, and running them on the GPU makes it about 2.5x faster than standard libraries. You may have seen it as fastdist; it’s now part of OpenForge.",
-    fr: "Une bibliothèque de probabilités et de statistiques écrite en C++ et en CUDA, avec une API Python par-dessus. Elle couvre douze lois pour l’instant, et le calcul sur GPU la rend environ 2,5 fois plus rapide que les bibliothèques standard. Vous l’avez peut-être connue sous le nom de fastdist ; elle fait maintenant partie d’OpenForge.",
+    en: "A probability and statistics library written in C++ and CUDA, with a Python API on top. It covers twelve distributions so far, and running them on the GPU makes it about 2.5x faster than standard libraries. It used to be called fastdist and is now part of OpenForge.",
+    fr: "Une bibliothèque de probabilités et de statistiques écrite en C++ et en CUDA, avec une API Python par-dessus. Elle couvre douze lois pour l’instant, et le calcul sur GPU la rend environ 2,5 fois plus rapide que les bibliothèques standard. Elle s’appelait auparavant fastdist et fait maintenant partie d’OpenForge.",
     links: [openforge],
   },
   {
     name: "physicsforge",
     summary: {
-      en: "The laws of physics in C++, callable from Python. Brand new, and still taking shape.",
-      fr: "Les lois de la physique en C++, accessibles depuis Python. Tout nouveau, et encore en chantier.",
+      en: "A physics library in C++ that you can use from Python. The first version is still in progress.",
+      fr: "Une bibliothèque de physique en C++ utilisable depuis Python. La première version est encore en cours.",
     },
     tech: "C++20 · Python · NumPy",
     href: "https://github.com/OpenForge-Foundation/physicsforge",
     dates: { en: "Nov 2026 – Present", fr: "Nov. 2026 – aujourd’hui" },
-    en: "The younger sibling of probforge. It’s going to cover mechanics, electromagnetism, thermodynamics, quantum, and relativity, along with the numerical methods you need to use them. Everything is in SI units, and an impossible input raises an error instead of returning a wrong answer. The first version is still in progress.",
-    fr: "La petite sœur de probforge. Au programme : la mécanique, l’électromagnétisme, la thermodynamique, la physique quantique et la relativité, avec les méthodes numériques qui vont avec. Tout est en unités SI, et une valeur impossible déclenche une erreur plutôt qu’un mauvais résultat. La première version est encore en chantier.",
+    en: "Our second OpenForge project. It will cover mechanics, electromagnetism, thermodynamics, quantum, and relativity, plus the numerical methods that go with them. Everything is in SI units, and impossible inputs raise an error. The first version is still in progress.",
+    fr: "Notre deuxième projet chez OpenForge. Il couvrira la mécanique, l’électromagnétisme, la thermodynamique, la physique quantique et la relativité, avec les méthodes numériques qui vont avec. Tout est en unités SI, et une valeur impossible déclenche une erreur. La première version est encore en cours.",
     links: [openforge],
   },
   {
     name: "PittAPI",
     summary: {
-      en: "An open-source way to get at Pitt’s data, with 100+ GitHub stars. I built its study room reservations.",
-      fr: "Un accès open source aux données de Pitt, avec plus de 100 étoiles sur GitHub. J’y ai créé la réservation de salles d’étude.",
+      en: "An open-source library for Pitt’s data, with 100+ GitHub stars. I built the study room reservations.",
+      fr: "Une bibliothèque open source pour les données de Pitt, avec plus de 100 étoiles sur GitHub. J’y ai créé la réservation de salles d’étude.",
     },
     tech: "Python · BeautifulSoup · Requests",
     href: "https://github.com/pittcsc/PittAPI",
     dates: { en: "May 2024 – Present", fr: "Mai 2024 – aujourd’hui" },
-    en: "A Python library for Pitt’s course, dining, library, and shuttle data, used by apps for Pitt students. I added study room reservations from start to finish: checking what’s free, booking a room, and canceling.",
-    fr: "Une bibliothèque Python qui donne accès aux cours, aux restaurants, aux bibliothèques et aux navettes de Pitt, et qui sert à des applications destinées aux étudiants. J’y ai ajouté la réservation de salles d’étude, de A à Z : voir les disponibilités, réserver, annuler.",
+    en: "A Python library for Pitt’s course, dining, library, and shuttle data, used by apps for Pitt students. I added study room reservations: checking what’s free, booking a room, and canceling.",
+    fr: "Une bibliothèque Python qui donne accès aux cours, aux restaurants, aux bibliothèques et aux navettes de Pitt, et qui sert à des applications destinées aux étudiants. J’y ai ajouté la réservation de salles d’étude : voir les disponibilités, réserver et annuler.",
   },
 ];
 
@@ -313,13 +313,13 @@ export const vr = {
     role: "VR Research",
     period: "Summer 2024",
     highlight: "How different ways of moving through virtual reality change the experience.",
-    body: "The question was how the way you move around in virtual reality changes the experience. I built and optimized the Unity environments and wrote the C# scripts behind the study.",
+    body: "The study looked at how the way you move around in virtual reality changes the experience. I built and optimized the Unity environments and wrote the C# scripts.",
   },
   fr: {
     role: "Recherche en réalité virtuelle",
     period: "Été 2024",
     highlight: "Comment la façon de se déplacer en réalité virtuelle change l’expérience.",
-    body: "La question : en quoi la façon de se déplacer en réalité virtuelle change-t-elle l’expérience ? J’ai créé et optimisé les environnements Unity et écrit les scripts C# de l’étude.",
+    body: "L’étude portait sur la façon dont les déplacements en réalité virtuelle changent l’expérience. J’ai créé et optimisé les environnements Unity et écrit les scripts C#.",
   },
 };
 

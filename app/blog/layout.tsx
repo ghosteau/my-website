@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
 const title = "Writing — Manny McGrail";
-const description = "Essays on AI, engineering, and ideas I keep coming back to, in English and French.";
+const description = "Essays on AI and engineering, in English and French.";
 
 export const metadata: Metadata = {
   title,
