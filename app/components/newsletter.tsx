@@ -6,7 +6,7 @@ const copy = {
   en: {
     title: "Get new writing by email",
     soon: "A newsletter is on the way, for new essays and, later, videos. Until then, the RSS feed has everything I publish.",
-    live: "New essays and videos, as soon as they’re out. Nothing else, I promise.",
+    live: "You’ll get an email when I post a new essay or video.",
     email: "Email address",
     subscribe: "Subscribe",
     substack: "Subscribe on Substack",
@@ -15,7 +15,7 @@ const copy = {
   fr: {
     title: "Recevez mes textes par courriel",
     soon: "Une infolettre arrive bientôt, pour les nouveaux essais puis les vidéos. D’ici là, le flux RSS reprend tout ce que je publie.",
-    live: "Les nouveaux essais et les vidéos, dès leur sortie. Rien d’autre, promis.",
+    live: "Vous recevrez un courriel quand je publierai un nouvel essai ou une nouvelle vidéo.",
     email: "Adresse courriel",
     subscribe: "S’abonner",
     substack: "S’abonner sur Substack",

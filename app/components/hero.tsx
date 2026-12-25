@@ -16,8 +16,8 @@ type Item = { id: string; name: string; shape: Shape; accent: string; en: [what:
 const items: Item[] = [
   {
     id: "steve", name: "STEVE", shape: "terrain", accent: "green",
-    en: ["Generated Minecraft terrain", "Procedural terrain, drawn live"],
-    fr: ["Terrain Minecraft généré", "Un terrain procédural, dessiné en direct"],
+    en: ["Generated Minecraft terrain", "Procedural terrain"],
+    fr: ["Terrain Minecraft généré", "Terrain procédural"],
   },
   {
     id: "embeddings-visualizer", name: "Embeddings Visualizer", shape: "clusters", accent: "violet",
@@ -31,13 +31,13 @@ const items: Item[] = [
   },
   {
     id: "physicsforge", name: "physicsforge", shape: "wave", accent: "blue",
-    en: ["Physics in C++ and Python", "The wave equation, solved live"],
-    fr: ["La physique en C++ et Python", "L’équation des ondes, résolue en direct"],
+    en: ["Physics in C++ and Python", "The wave equation"],
+    fr: ["La physique en C++ et Python", "L’équation des ondes"],
   },
   {
     id: "pittapi", name: "PittAPI", shape: "tower", accent: "gold",
     en: ["Open data for Pitt", "The Cathedral of Learning"],
-    fr: ["Les données de Pitt, ouvertes", "La Cathedral of Learning"],
+    fr: ["Les données ouvertes de Pitt", "La Cathedral of Learning"],
   },
 ];
 
